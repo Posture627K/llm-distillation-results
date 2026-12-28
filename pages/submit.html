@@ -104,6 +104,7 @@ ol{padding-left:1.4em;color:var(--muted);font-size:13px;margin:8px 0 0}
 li+li{margin-top:6px}
 .guide{border-top:1px solid var(--line);margin-top:19px;padding-top:16px}
 .guide a{text-decoration:underline;text-underline-offset:3px}
+#resultPath{display:block;overflow-wrap:anywhere;background:var(--surface);border-radius:6px;padding:8px;margin:6px 0;font:12px/1.5 monospace}
 @media(max-height:715px){aside{position:static}}
 @media(max-width:900px){
   form{grid-template-columns:minmax(0,1fr);gap:18px}
@@ -188,7 +189,7 @@ li+li{margin-top:6px}
           <span data-en="Experiment details">实验信息</span>
         </h2>
         <div class="grid">
-          <label><span data-en="GitHub username">GitHub 用户名</span><input id="author" placeholder="不带 @，用于公开署名" data-en-placeholder="Public username without @" spellcheck="false" autocapitalize="none" required></label>
+          <label><span data-en="GitHub username of the PR author">发起 PR 的 GitHub 用户名</span><input id="author" placeholder="保留大小写，不带 @" data-en-placeholder="Match capitalization, omit @" spellcheck="false" autocapitalize="none" required></label>
           <label><span data-en="Evaluation date">评测日期</span><input id="date" type="date" required></label>
           <label><span data-en="Category">实验分类</span><select id="cat" required><option value="" data-en="Select a category">选择分类</option></select></label>
           <label><span data-en="Status">完成状态</span><select id="status" required><option value="" data-en="Select a status">选择状态</option><option value="已完成" data-en="Complete">已完成</option><option value="阶段结果" data-en="Interim results">阶段结果</option></select></label>
@@ -244,7 +245,7 @@ li+li{margin-top:6px}
         <div data-paired><dt data-en="Mean speedup">平均加速比</dt><dd id="speed">—</dd></div>
         <div data-paired><dt data-en="Output token reduction">输出词元降幅</dt><dd id="saving">—</dd></div>
       </dl>
-      <p class="alert" data-en="The form runs locally. Before submitting to the public repository, remove personal data, original questions, individual answers, credentials and internal paths.">填写和校验均在本机进行。提交到公开仓库前，请移除个人信息、原题、逐题答卷、密钥和内部路径。</p>
+      <p class="alert" data-en="This form runs locally. Public branches are visible before review. Remove personal data, original questions, individual answers, credentials and internal paths before uploading.">填写和校验均在本机进行。公开仓库的分支在审核前就能被看到。上传前请移除个人信息、原题、逐题答卷、密钥和内部路径。</p>
       <div id="errors" role="alert"></div>
       <div class="actions">
         <button type="submit" class="primary">
@@ -256,11 +257,12 @@ li+li{margin-top:6px}
       <div id="message" role="status"></div>
       <textarea id="manual" readonly hidden rows="5" aria-label="供手动复制的 JSON" data-en-aria-label="JSON for manual copying"></textarea>
       <div class="guide">
-        <strong data-en="How to publish">如何发布</strong>
+        <strong data-en="File path in the repository">仓库内的提交路径</strong>
+        <code id="resultPath" dir="ltr"></code>
         <ol>
-          <li data-en="Check the file. If the name is already in use, add the method or test conditions between the username and date.">检查下载的文件。如与已有文件重名，在文件名中间补充方法或条件。</li>
-          <li><a href="https://github.com/Posture627K/llm-distillation-results/fork" target="_blank" rel="noopener noreferrer" data-en="Fork the repository on GitHub">在 GitHub 创建 Fork</a><span data-en=" and upload the file to the results folder in your fork.">，把文件上传到自己副本的 results 目录。</span></li>
-          <li><span data-en="Open a pull request against main in the ">向</span><a href="https://github.com/Posture627K/llm-distillation-results/tree/main/results" target="_blank" rel="noopener noreferrer" data-en="original repository">原仓库</a><span data-en=". The site updates after a maintainer reviews and merges your changes.">的 main 分支发起 Pull Request。维护者审核合并后，网站会更新。</span></li>
+          <li data-en="Only change JSON files in your own folder. For a new run with the same filename, add test conditions before the date.">只修改自己目录的 JSON。新实验如重名，请在文件名的日期前补充测试条件。</li>
+          <li><span data-en="Collaborators can open ">协作者打开</span><a id="resultsFolder" href="https://github.com/Posture627K/llm-distillation-results/tree/main/results" target="_blank" rel="noopener noreferrer">结果目录</a><span data-en=", choose Add file → Upload files and commit to a new branch. Others can ">，选择 Add file → Upload files，提交到新分支。其他人请先</span><a href="https://github.com/Posture627K/llm-distillation-results/fork" target="_blank" rel="noopener noreferrer" data-en="fork the repository">创建 Fork</a><span data-en=" and use the same path there.">，再按上方路径上传。</span></li>
+          <li><span data-en="Open a pull request against ">向</span><a href="https://github.com/Posture627K/llm-distillation-results/pulls" target="_blank" rel="noopener noreferrer" data-en="main in the original repository">原仓库的 main 分支</a><span data-en=". Once checks pass and Posture627K approves, the site updates automatically on merge.">发起 Pull Request。检查通过后由 Posture627K 审核，合并后网站自动更新。</span></li>
         </ol>
       </div>
     </aside>
@@ -367,7 +369,15 @@ li+li{margin-top:6px}
     const shown=value==null||!Number.isFinite(value)?null:Number(value.toFixed(2));
     el(key).textContent=shown==null?'—':(plus&&shown>0?'+':'')+shown.toFixed(2)+suffix;
   }
-  function preview({value:v,base:b}){
+  function preview(record){
+    const issues=validate(record,lang);
+    const folder=el('resultsFolder');
+    const login=issues.author?'':record.author;
+    folder.href='https://github.com/Posture627K/llm-distillation-results/tree/main/results'+(login?'/'+login:'');
+    folder.textContent=login?t('自己的目录','your folder'):t('结果目录','the results folder');
+    const file=login&&!issues.name&&!issues.panel&&!issues.date?filename(record):t('文件名.json','filename.json');
+    el('resultPath').textContent='results/'+(login||'<GitHub ID>')+'/'+file;
+    const {value:v,base:b}=record;
     const rate=m=>m&&Number.isInteger(m.n)&&m.n>0&&Number.isInteger(m.correct)&&m.correct>=0&&m.correct<=m.n?100*m.correct/m.n:null;
     const a=rate(v),r=rate(b);
     const comparable=a!=null&&r!=null&&v.n===b.n;

@@ -6,18 +6,20 @@
 
 ## 第一次提交
 
-1. **先确认数据可以公开。** 只提交汇总数值和必要的方法说明。去掉个人信息、患者材料、原题、逐题答卷、内部路径、凭据和未获授权的内容。文件一旦推到公开 Fork 或 Pull Request 就可能被访问，即使后来没有合并。
+1. **先确认数据可以公开。** 只提交汇总数值和必要的方法说明。去掉个人信息、患者材料、原题、逐题答卷、内部路径、凭据和未获授权的内容。公开仓库的分支、Fork 和 Pull Request 在审核前就对所有人可见。
 2. **填写表单。** 选择同题对照或单组评测，录入原始计数。表单在本机检查、预览和导出。提交到 GitHub 前，请自行复核结果。也可以下载模板、逐项替换后用「导入 JSON」检查。模板内的数字均为演示值。
-3. **上传到自己的副本。** [创建 Fork](https://github.com/Posture627K/llm-distillation-results/fork)。已有 Fork 时先用「Sync fork」同步。进入自己副本里的 `results/`，选择「Add file → Upload files」，上传下载的 JSON 并提交。也可以选「Create new file」，输入文件名并粘贴复制的 JSON。
-4. **请求合并。** 在副本中选择「Contribute → Open pull request」，目标为 `Posture627K/llm-distillation-results` 的 `main`。标题写清模型、方法和题集，例如「补充千问医学短答蒸馏的开发集评测」。说明覆盖范围、主要限制和代交情况。
-5. **查看检查结果。** 失败时在「Checks」查看文件名、字段及错误提示，在同一分支修正即可。维护者审核并合并后，平台自动更新。用 `@你的GitHub用户名` 搜索并复核署名与数据。
+3. **新建分支。** 接受邀请后，从本仓库的 `main` 新建分支并切换过去。没有协作权限时先[创建 Fork](https://github.com/Posture627K/llm-distillation-results/fork)，再在副本里操作。已有 Fork 时先用「Sync fork」同步。
+4. **上传到自己的目录。** 以 `ant-Zhang` 为例，在新分支进入 `results/ant-Zhang/`，选择「Add file → Upload files」，上传下载的 JSON 并提交。如果还没有个人目录，在 `results/` 选择「Add file → Create new file」，输入 `你的GitHub用户名/文件名.json` 并粘贴表单生成的 JSON。
+5. **请求合并。** 选择「Compare & pull request」，Fork 用户也可选「Contribute → Open pull request」。目标为 `Posture627K/llm-distillation-results` 的 `main`。标题写清模型、方法和题集，例如「补充千问医学短答蒸馏的开发集评测」。说明覆盖范围和主要限制。
+6. **跟进审核。** 在 Pull Request 查看检查结果。检查失败时按提示在同一分支修正。有冲突时先同步最新的 `main` 并解决冲突。检查通过且 [Posture627K](https://github.com/Posture627K) 批准后，实验结果自动合并并发布。用 `@你的GitHub用户名` 在平台搜索，复核署名与数据。
 
 ## 记录如何拆分
 
-- 每个 UTF-8 JSON 文件保存一个对象，最多 64 KiB。直接放在 [实验结果](results/) 下。不同题集、模型版本、推理配置或独立重复实验分别保存。
-- 使用表单给出的文件名，格式为 `GitHub用户名_方案名称_题集_YYYY-MM-DD.json`。前缀与 `author` 大小写一致，末尾日期与 `date` 一致。中间可加中文说明，限文字、数字、点、短横线和下划线。
+- 每个 UTF-8 JSON 文件保存一个对象，最多 64 KiB。不同题集、模型版本、推理配置或独立重复实验分别保存。
+- 目录名、文件名前缀和 `author` 须与发起 Pull Request 的 GitHub 用户名完全一致，包括大小写。文件名格式为 `GitHub用户名_方案名称_题集_YYYY-MM-DD.json`。末尾日期与 `date` 一致。中间可加中文说明，限文字、数字、点、短横线和下划线。例如 `results/ant-Zhang/ant-Zhang_千问医学短答蒸馏_官方验证_2026-12-28.json`。
+- 投稿只能在自己的目录下新增或修改普通 JSON 文件。不要删除或移动文件、创建更深层的目录、修改他人的数据、历史快照、网页或工作流。GitHub 的协作者权限覆盖整个仓库，投稿范围在合并到 `main` 前检查。
 - 实验组写研究问题，方案名写模型和方法。例如「医学选择题的短答蒸馏」与「千问独立重答错题蒸馏」。避免只有内部编号。不同随机种子可在方案名中写明「随机种子 42」等实际条件。
-- **更正已有结果**时修改自己的原文件，在 Pull Request 中注明旧值、新值和原因。若改动署名或日期，请同步重命名文件。相同作者、日期、实验组、方案、模型、题集、评测范围和对照名称的记录会被视为重复。请勿覆盖他人的记录或修改历史快照。
+- **更正已有结果**时修改自己的原文件，在 Pull Request 中注明旧值、新值和原因。需要更正日期或署名而涉及重命名时，请联系维护者。相同作者、日期、实验组、方案、模型、题集、评测范围和对照名称的记录会被视为重复。
 
 ## 选择评测类型
 
@@ -37,7 +39,7 @@
 
 | 字段 | 填写说明 |
 | --- | --- |
-| `author` | 公开署名，填个人 GitHub 用户名，不带 `@`、链接或真实姓名。代交前征得同意。 |
+| `author` | 发起 Pull Request 的个人 GitHub 用户名，不带 `@`、链接或真实姓名。请用自己的账号提交。 |
 | `date` | 这次评测的日期，按北京时间写成 `YYYY-MM-DD`。 |
 | `study`、`name` | 实验组、方案名称，各最多 100 个字符。 |
 | `model` | 模型名称、规模、版本或检查点，最多 120 个字符。 |
@@ -79,6 +81,6 @@ node scripts/build.mjs
 
 ## 维护者审核
 
-核对提交者与署名、数据公开权限、题目范围、计算单位、评分规则和计时条件。确认提交只改动预期文件，尤其注意任何工作流或页面代码变更。自动检查只能确认部分格式和数值关系，不能验证作者身份、实验真实性、样本是否逐题对齐或所有隐私问题。
+核对提交者与署名、数据公开权限、题目范围、计算单位、评分规则和计时条件。确认提交只改动预期文件。自动检查可以比对账号、路径、格式和部分数值关系，无法验证实验真实性、样本是否逐题对齐或所有隐私问题。
 
-待检查通过后合并。在 [Actions](https://github.com/Posture627K/llm-distillation-results/actions) 确认发布成功。合并前的 Pull Request 不会更新正式网站。
+先确认分支已同步最新的 `main`，所有讨论均已解决，且 `results/ownership-and-format` 检查通过。由 Posture627K 在「Files changed → Review changes → Approve → Submit review」批准投稿。系统会重新核验批准的版本、自动合并并启动发布。批准后追加提交须重新审核。可在 [Actions](https://github.com/Posture627K/llm-distillation-results/actions) 确认发布成功。合并前的 Pull Request 不会更新正式网站。

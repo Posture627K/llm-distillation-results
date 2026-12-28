@@ -1,5 +1,5 @@
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, statSync } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, lstatSync } from 'node:fs';
+import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 import { createFormat } from './format.mjs';
@@ -27,23 +27,75 @@ export function parseSubmission(text, file) {
   return r;
 }
 
+function entries(dir) {
+  if (!lstatSync(dir).isDirectory()) throw Error(basename(dir)+' 须为普通目录，不能是符号链接。');
+  const names = readdirSync(dir).sort();
+  const seen = new Map();
+  for (const name of names) {
+    const key = name.normalize('NFKC').toLowerCase();
+    if (seen.has(key)) throw Error(name+' 与 '+seen.get(key)+' 重名，请统一大小写和字符形式。');
+    seen.set(key,name);
+  }
+  return names;
+}
+
+function checkLogin(login) {
+  if (login.length>39 || !/^[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)*$/.test(login) ||
+      login.toLowerCase()==='replace-with-your-id')
+    throw Error('请使用 results/<GitHub 用户名>/<文件名>.json 目录结构。');
+}
+
+function readSubmission(path, login) {
+  const info = lstatSync(path);
+  if (!info.isFile() || !path.endsWith('.json')) throw Error('只接受普通 .json 文件，不允许子目录或符号链接。');
+  if (info.size>65536) throw Error('文件超过 64 KiB，请只提交汇总指标。');
+  const r = parseSubmission(new TextDecoder('utf-8',{fatal:true}).decode(readFileSync(path)),basename(path));
+  if (login && r.author!==login) throw Error('作者、文件名前缀和 GitHub 用户名目录必须完全一致，包括大小写。');
+  return r;
+}
+
+// Standalone downloads can be checked before they are moved into results/.
+export function checkFile(file, dir=join(root,'results')) {
+  const path = resolve(file);
+  const local = relative(dir,path);
+  if (isAbsolute(local) || local==='..' || local.startsWith('..'+sep)) return readSubmission(path);
+  const parts = local.split(sep);
+  if (parts.length!==2) throw Error('文件应直接保存在 results/<GitHub 用户名>/ 下。');
+  const [login,name] = parts;
+  checkLogin(login);
+  if (!entries(dir).includes(login) || !entries(join(dir,login)).includes(name))
+    throw Error('请核对目录名和文件名，包括大小写。');
+  return readSubmission(path,login);
+}
+
 export function collect(dir) {
   const result = [], seen = new Map(), failures = [];
-  for (const file of readdirSync(dir, {withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)) {
-    const name = file.name;
-    if (name==='README.md' && file.isFile()) continue;
+  for (const login of entries(dir)) {
+    const folder = join(dir,login);
+    if (login==='README.md' && lstatSync(folder).isFile()) continue;
     try {
-      if (!file.isFile() || !name.endsWith('.json')) throw Error('只接受当前目录下的普通 .json 文件，一条记录一个文件。');
-      const path = join(dir,name);
-      if (statSync(path).size>65536) throw Error('文件超过 64 KiB，请只提交汇总指标。');
-      const r = parseSubmission(new TextDecoder('utf-8',{fatal:true}).decode(readFileSync(path)),name);
-      const identity = JSON.stringify([r.author,r.date,r.study,r.name,r.model,r.panel,r.scope,r.ref]).normalize('NFKC').toLowerCase();
-      if (seen.has(identity)) throw Error('与 '+seen.get(identity)+' 重复。更正请修改原文件，多次运行请在方案名写明区别。');
-      seen.set(identity,name);
-      result.push({...r, timingMode:r.timing, timing:r.timing==='整答'?'':r.timing,
-        code:'', alt:'', other:null, extra:[], source:'results/'+name});
+      checkLogin(login);
+      for (const name of entries(folder)) {
+        const path = join(folder,name);
+        const source = 'results/'+login+'/'+name;
+        try {
+          if (name==='.gitkeep') {
+            const info = lstatSync(path);
+            if (!info.isFile() || info.size) throw Error('.gitkeep 必须是空的普通文件。');
+            continue;
+          }
+          const r = readSubmission(path,login);
+          const identity = JSON.stringify([r.author,r.date,r.study,r.name,r.model,r.panel,r.scope,r.ref]).normalize('NFKC').toLowerCase();
+          if (seen.has(identity)) throw Error('与 '+seen.get(identity)+' 重复。更正请修改原文件，多次运行请在方案名写明区别。');
+          seen.set(identity,source);
+          result.push({...r, timingMode:r.timing, timing:r.timing==='整答'?'':r.timing,
+            code:'', alt:'', other:null, extra:[], source});
+        } catch (error) {
+          failures.push(source+' — '+error.message);
+        }
+      }
     } catch (error) {
-      failures.push(name+' — '+error.message);
+      failures.push('results/'+login+' — '+error.message);
     }
   }
   if (failures.length) throw Error(failures.join('\n'));
@@ -75,7 +127,7 @@ function main(args) {
   if (args[0]==='--检查') args[0]='--check';
   if (args[0]==='--check' && args.length>1) {
     for (const f of args.slice(1)) {
-      const record = parseSubmission(readFileSync(f,'utf8').replace(/^\uFEFF/,''),basename(f));
+      const record = checkFile(f);
       console.log('格式通过', f, record.author, record.name);
     }
     return;

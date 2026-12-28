@@ -10,9 +10,10 @@ Compare accuracy, response length and latency across experiments with Huatuo, Qw
 
 1. Open the [submission form](https://posture627k.github.io/llm-distillation-results/submit.html?lang=en). Enter your GitHub username, model version and measurements. The form calculates accuracy and other derived metrics.
 2. Choose a paired comparison if you have a comparable baseline on the same questions. Otherwise, submit a single run. Check the preview and download the JSON. You can import it later to make corrections.
-3. [Fork this repository](https://github.com/Posture627K/llm-distillation-results/fork), upload the file to [results](results/) in your fork and open a pull request. Once a maintainer merges it and checks pass, the site and dataset update automatically.
+3. After accepting an invitation, create a branch in this repository. Others can [fork the repository](https://github.com/Posture627K/llm-distillation-results/fork) first. Only add or correct your own JSON files under `results/your-username/`. For example, `ant-Zhang` uses [results/ant-Zhang/](results/ant-Zhang/). The folder, filename prefix and `author` must match the pull request author’s GitHub username exactly, including case.
+4. Open a pull request against this repository’s `main` branch. Once checks pass, any conflicts are resolved and [Posture627K](https://github.com/Posture627K) approves, the results merge automatically and the site and dataset update.
 
-Use one file per method and dataset. You can do everything in the browser. **Files in public forks and pull requests are visible to everyone.** Check permissions and remove sensitive content before uploading.
+Use one file per method and dataset. You can do everything in the browser. **Files on public branches, in forks and in pull requests are visible to everyone before review.** Check permissions and remove sensitive content before uploading.
 
 | Evaluation | What to include | Example |
 | --- | --- | --- |
@@ -36,13 +37,14 @@ The [live dataset](https://posture627k.github.io/llm-distillation-results/实验
 
 ## Build locally
 
-Run these commands with Node.js 24 from the repository root. No third-party packages are required.
+Run these commands with Node.js 24 and Git from the repository root. No third-party packages are required.
 
 ```sh
 node scripts/test.mjs
+node scripts/test-submission.mjs
 node scripts/build.mjs
 ```
 
 Open `dist/index.html` to browse results and `dist/submit.html` to enter measurements. See [pages](pages/) for the HTML templates, [scripts](scripts/) for validation and build logic, and [locales](locales/) for UI strings and archive translations. New submissions retain the contributor’s own wording. Git ignores the build output.
 
-[GitHub Actions](.github/workflows/publish-experiments.yml) checks pull requests and deploys the site and dataset after a successful build of the upstream `main` branch. Check [workflow runs](https://github.com/Posture627K/llm-distillation-results/actions) for the filename and field behind a validation error.
+[GitHub Actions](.github/workflows/) checks file ownership and data format, then deploys the site and dataset after a successful build of the upstream `main` branch. Check [workflow runs](https://github.com/Posture627K/llm-distillation-results/actions) for the filename and field behind a validation error.

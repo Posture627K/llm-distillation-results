@@ -6,19 +6,22 @@
 
 ## Your first submission
 
-1. **Check what you can share.** Only submit aggregate measurements and public methodological details. Remove personal information, patient material, original questions, individual answers, internal paths, credentials and restricted content. A public fork or pull request exposes files before review.
+1. **Check what you can share.** Only submit aggregate measurements and public methodological details. Remove personal information, patient material, original questions, individual answers, internal paths, credentials and restricted content. Public branches, forks and pull requests expose files before review.
 2. **Enter the raw counts.** The form previews and validates data locally. Download the JSON and review it before uploading. You can also edit a template and import it for validation. Replace every fictional value with a real measurement.
-3. **Upload to [your fork](https://github.com/Posture627K/llm-distillation-results/fork).** Sync an existing fork first. Go to `results/` in that fork, select **Add file → Upload files** and commit the JSON. Alternatively, choose **Create new file** and paste the JSON with the suggested filename.
-4. **Propose the change.** Use **Contribute → Open pull request** against the `main` branch of `Posture627K/llm-distillation-results`. Name the model, method and dataset. Explain the sample coverage, limitations and any submission on another researcher’s behalf.
-5. **Check the outcome.** Open the Checks tab for validation errors and correct them on the same branch. After review, merge and deployment, search the site for `@your-username` to confirm attribution and results.
+3. **Create a branch.** After accepting your invitation, create and switch to a branch from `main` in this repository. Without write access, [fork the repository](https://github.com/Posture627K/llm-distillation-results/fork) and work in your fork. Use **Sync fork** first if you already have one.
+4. **Upload to your folder.** For example, on the new branch, `ant-Zhang` opens `results/ant-Zhang/`, selects **Add file → Upload files** and commits the downloaded JSON. If your folder does not exist yet, open `results/`, select **Add file → Create new file**, enter `your-username/filename.json` and paste the JSON from the form.
+5. **Propose the change.** Select **Compare & pull request**, or **Contribute → Open pull request** from your fork. Target the `main` branch of `Posture627K/llm-distillation-results`. Name the model, method and dataset. Explain the sample coverage and limitations.
+6. **Check the outcome.** Check your pull request for errors and fix them on the same branch. If changes conflict, sync with the latest `main` and resolve the conflicts. Once checks pass and [Posture627K](https://github.com/Posture627K) approves, the results merge and publish automatically. Search the site for `@your-username` to confirm attribution and results.
 
 ## Files and corrections
 
-Save one UTF-8 JSON object per run in `results/`, up to 64 KiB. Separate datasets, model versions, inference settings and independent repetitions into different files. Use a descriptive research question for the study and identify the model and method in the experiment name. Include the seed or run condition to distinguish repeats.
+Save one UTF-8 JSON object per run, up to 64 KiB. Separate datasets, model versions, inference settings and independent repetitions into different files. Use a descriptive research question for the study and identify the model and method in the experiment name. Include the seed or run condition to distinguish repeats.
 
-The form suggests `GitHubUsername_method_dataset_YYYY-MM-DD.json`. Match the case of `author` and the date in `date`. The middle part can contain letters, numbers, dots, underscores and hyphens.
+The form suggests `GitHubUsername_method_dataset_YYYY-MM-DD.json`. The folder name, filename prefix and `author` must match the pull request author's GitHub username exactly, including case. Match the date in `date`. The middle part can contain letters, numbers, dots, underscores and hyphens. An example path is `results/ant-Zhang/ant-Zhang_Qwen-medical-short-answer-distillation_MedQA_2026-12-28.json`.
 
-To correct a result, edit your original file and describe the previous value, new value and reason in the pull request. Rename it when changing the date or username. The validator detects duplicates by author, date, study, name, model, panel, scope and reference. Leave other authors’ files and the historical snapshot intact.
+Only add or edit regular JSON files directly in your folder. Do not delete or move files, nest folders, or change anyone else's data, the archive, site or workflows. GitHub grants collaborators repository-wide write access. Submission checks enforce these limits before merging into `main`.
+
+To correct a result, edit your original file and describe the previous value, new value and reason in the pull request. Contact the maintainer if a date or username correction requires a rename. The validator detects duplicates by author, date, study, name, model, panel, scope and reference.
 
 ## Evaluation types
 
@@ -38,7 +41,7 @@ Keep all keys. Use plain text with no leading or trailing spaces. Only `note` an
 
 | Field | What to provide |
 | --- | --- |
-| `author` | GitHub username without `@`, links or full names. Obtain permission for attribution when submitting on behalf of another author. |
+| `author` | The GitHub username of the person opening the pull request, without `@`, links or full names. Submit from your own account. |
 | `date` | Evaluation date in Beijing time, formatted as `YYYY-MM-DD`. |
 | `study`, `name` | Research question and method name, up to 100 characters each. |
 | `model` | Model, size and version or checkpoint, up to 120 characters. |
@@ -78,4 +81,6 @@ node scripts/build.mjs
 
 Append a file path to `--check` to check one submission. The full directory check also detects duplicates. Leave generated files in `dist/` out of version control.
 
-Maintainers should check authorship, permission to publish, sample alignment, metrics, units and scoring conditions. Review all changed files, especially workflow and application code. Automated checks cannot establish data provenance or identify every privacy issue. Merge after checks pass, then verify [deployment](https://github.com/Posture627K/llm-distillation-results/actions).
+Maintainers should check authorship, permission to publish, sample alignment, metrics, units and scoring conditions. Review all changed files. Automated checks can compare accounts, paths, formats and some measurements. They cannot establish data provenance, confirm sample alignment or identify every privacy issue.
+
+Sync the branch with the latest `main`, resolve all conversations and wait for `results/ownership-and-format` to pass. Posture627K can then select **Files changed → Review changes → Approve → Submit review**. The workflow rechecks the approved commit, merges it and starts deployment. New commits require a fresh approval. Verify [deployment](https://github.com/Posture627K/llm-distillation-results/actions). Open pull requests do not update the live site.

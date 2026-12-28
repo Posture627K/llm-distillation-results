@@ -1,0 +1,17 @@
+name: Owner review notification
+run-name: 'Review #${{ github.event.pull_request.number }}'
+
+"on":
+  pull_request_review:
+    types: [submitted]
+
+# A review can come from a fork. Do not check out files or grant this job a token.
+permissions: {}
+
+jobs:
+  notify:
+    if: github.repository_id == '1514723657' && github.event.pull_request.base.ref == 'main' && github.event.review.user.id == 170881228 && github.event.review.state == 'approved'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "The trusted workflow will verify the current review and commit on GitHub."

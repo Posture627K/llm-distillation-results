@@ -10,9 +10,10 @@
 
 1. 在[网页表单](https://posture627k.github.io/llm-distillation-results/submit.html?lang=zh)填入 GitHub 用户名、模型和实测数据。准确率等派生指标会自动计算。
 2. 有同一批题的可比基线时选择「同题对照」，否则选「单组评测」。检查预览后下载一份 JSON。可在本机导入已保存的单条结果继续编辑。
-3. [Fork 仓库](https://github.com/Posture627K/llm-distillation-results/fork)，将文件放入自己副本的 [实验结果](results/) 目录，向原仓库发起 Pull Request。检查通过并由维护者合并后，网站和汇总数据自动更新。
+3. 接受邀请的协作者可在本仓库新建分支，其他人可先 [Fork 仓库](https://github.com/Posture627K/llm-distillation-results/fork)。只在 `results/你的GitHub用户名/` 下新增或更正自己的 JSON。例如 `ant-Zhang` 使用 [results/ant-Zhang/](results/ant-Zhang/)。目录名、文件名前缀和 `author` 必须与发起 Pull Request 的用户名完全一致，包括大小写。
+4. 向本仓库的 `main` 发起 Pull Request。自动检查通过、没有合并冲突且 [Posture627K](https://github.com/Posture627K) 批准后，实验结果自动合并，网站和汇总数据随之更新。
 
-每个方案在每个题集上单独一个文件。不需要编辑网页，也不需要安装软件。**公开仓库和 Pull Request 中的文件可被所有人看到。** 请先检查发布权限和隐私。
+每个方案在每个题集上单独一个文件。全程可在浏览器完成。**公开分支、Fork 和 Pull Request 中的文件在审核前就对所有人可见。** 上传前请检查发布权限和隐私。
 
 | 评测方式 | 提交哪些数据 | 示例文件 |
 | --- | --- | --- |
@@ -36,13 +37,14 @@
 
 ## 本地维护
 
-使用 Node.js 24，无需安装第三方依赖。在仓库根目录运行以下命令。
+使用 Node.js 24 和 Git，无需安装第三方依赖。在仓库根目录运行以下命令。
 
 ```sh
 node scripts/test.mjs
+node scripts/test-submission.mjs
 node scripts/build.mjs
 ```
 
 打开生成的 `dist/index.html` 查看汇总，`dist/submit.html` 用于填写结果。页面源码在 [页面](pages/)，校验与生成逻辑在 [工具](scripts/)。历史实验译文与界面词条在 [locales](locales/)。新增记录按提交者的原文展示。生成目录已被 Git 忽略。
 
-[GitHub Actions 工作流](.github/workflows/publish-experiments.yml) 对 Pull Request 运行检查。在原仓库的 `main` 分支更新且校验通过后，发布首页、填写页与汇总 JSON。若检查失败，先在 [Actions](https://github.com/Posture627K/llm-distillation-results/actions) 查看文件名和字段提示。
+[GitHub Actions 工作流](.github/workflows/) 检查投稿范围和数据格式。在原仓库的 `main` 分支更新且校验通过后，发布首页、填写页与汇总 JSON。若检查失败，先在 [Actions](https://github.com/Posture627K/llm-distillation-results/actions) 查看文件名和字段提示。
