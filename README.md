@@ -2,18 +2,29 @@
 
 # 大模型蒸馏与推理效率实验总览
 
-[打开实验平台](https://posture627k.github.io/llm-distillation-results/?lang=zh) · **[填写实验结果](https://posture627k.github.io/llm-distillation-results/submit.html?lang=zh)** · [提交规范](CONTRIBUTING.md) · [下载汇总数据](https://posture627k.github.io/llm-distillation-results/实验数据.json)
+[打开实验平台](https://posture627k.github.io/llm-distillation-results/?lang=zh) · **[一条命令提交 JSON](CONTRIBUTING.md#批量提交-json)** · [可选表单](https://posture627k.github.io/llm-distillation-results/submit.html?lang=zh) · [提交规范](CONTRIBUTING.md) · [下载汇总数据](https://posture627k.github.io/llm-distillation-results/实验数据.json)
 
 这里记录大模型蒸馏、推理加速和评测方法的实验结果。可查看华佗、千问和 Fin-R1 在医学选择题、跨领域评测与金融短答上的表现，比较准确率、回答长度和请求耗时。
 
-## 加入自己的实验
+## 提交实验结果
 
-1. 在[网页表单](https://posture627k.github.io/llm-distillation-results/submit.html?lang=zh)填入 GitHub 用户名、模型和实测数据。准确率等派生指标会自动计算。
-2. 有同一批题的可比基线时选择「同题对照」，否则选「单组评测」。检查预览后下载一份 JSON。可在本机导入已保存的单条结果继续编辑。
-3. 接受邀请的协作者可在本仓库新建分支，其他人可先 [Fork 仓库](https://github.com/Posture627K/llm-distillation-results/fork)。只在 `results/你的GitHub用户名/` 下新增或更正自己的 JSON。例如 `ant-Zhang` 使用 [results/ant-Zhang/](results/ant-Zhang/)。目录名、文件名前缀和 `author` 必须与发起 Pull Request 的用户名完全一致，包括大小写。
-4. 向本仓库的 `main` 发起 Pull Request。自动检查通过、没有合并冲突且 [Posture627K](https://github.com/Posture627K) 批准后，实验结果自动合并，网站和汇总数据随之更新。
+按下方模板导出 JSON，每个方案在每个题集上的一次评测保存为一个文件。也可使用[可选表单](https://posture627k.github.io/llm-distillation-results/submit.html?lang=zh)录入、预览和检查。平台会自动计算准确率等派生指标。
 
-每个方案在每个题集上单独一个文件。全程可在浏览器完成。**公开分支、Fork 和 Pull Request 中的文件在审核前就对所有人可见。** 上传前请检查发布权限和隐私。
+**`ant-Zhang` 接受邀请并完成[首次设置](CONTRIBUTING.md#批量提交-json)后**，在仓库根目录运行以下命令，将示例路径换成实际路径。
+
+```sh
+node scripts/submit-results.mjs /path/to/results/*.json
+```
+
+脚本使用本人已登录的 GitHub 账号，将文件提交到 `ant-Zhang-results` 分支的 `results/ant-Zhang/`，自动创建或复用 Pull Request。可传文件或目录。加 `--check` 仅在本地检查，更正同名文件需加 `--update`。
+
+**通过网页上传时**，打开[专属上传页](https://github.com/Posture627K/llm-distillation-results/upload/ant-Zhang-results/results/ant-Zhang)，选择直接提交到 `ant-Zhang-results`。首次上传或上一批合并后，需以 `ant-Zhang` 身份打开[分支比较页](https://github.com/Posture627K/llm-distillation-results/compare/main...ant-Zhang-results?expand=1)，点击「Create pull request」。若已有待审请求，上传后会自动更新。
+
+其他贡献者可新建分支或 [Fork 仓库](https://github.com/Posture627K/llm-distillation-results/fork)，向 `main` 手动发起 Pull Request。只在 `results/your-username/` 下新增或更正自己的 JSON。目录名、文件名前缀和 `author` 必须与发起请求的 GitHub 用户名完全一致，包括大小写。
+
+检查通过、没有冲突且 [Posture627K](https://github.com/Posture627K) 批准后，实验结果自动合并到 `main`，网站和汇总数据随之更新。
+
+**公开分支、Fork 和 Pull Request 中的文件在审核前就对所有人可见。** 上传前请检查发布权限和隐私。
 
 | 评测方式 | 提交哪些数据 | 示例文件 |
 | --- | --- | --- |

@@ -27,6 +27,7 @@ jobs:
     outputs:
       number: ${{ steps.review.outputs.number }}
       head: ${{ steps.review.outputs.head }}
+      method: ${{ steps.review.outputs.method }}
     steps:
       # Always run the validator from main. Never check out or execute the candidate code.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -59,10 +60,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ needs.validate.outputs.number }}
           HEAD_SHA: ${{ needs.validate.outputs.head }}
+          METHOD: ${{ needs.validate.outputs.method }}
         run: |
           set -euo pipefail
           merged=$(gh api --method PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" \
-            -f sha="$HEAD_SHA" -f merge_method=squash --jq .merged)
+            -f sha="$HEAD_SHA" -f merge_method="$METHOD" --jq .merged)
           test "$merged" = true
       # A push made with GITHUB_TOKEN does not itself trigger a push workflow.
       - name: 重新构建主分支并发布

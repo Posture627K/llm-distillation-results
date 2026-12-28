@@ -2,18 +2,29 @@
 
 # Language model distillation and inference efficiency
 
-[Explore experiments](https://posture627k.github.io/llm-distillation-results/?lang=en) · **[Submit results](https://posture627k.github.io/llm-distillation-results/submit.html?lang=en)** · [Contribution guide](CONTRIBUTING.en.md) · [Download the dataset](https://posture627k.github.io/llm-distillation-results/实验数据.json)
+[Explore experiments](https://posture627k.github.io/llm-distillation-results/?lang=en) · **[Submit JSON in one command](CONTRIBUTING.en.md#submit-json-in-batches)** · [Optional form](https://posture627k.github.io/llm-distillation-results/submit.html?lang=en) · [Contribution guide](CONTRIBUTING.en.md) · [Download the dataset](https://posture627k.github.io/llm-distillation-results/实验数据.json)
 
 Compare accuracy, response length and latency across experiments with Huatuo, Qwen and Fin-R1. Tasks include medical multiple-choice questions, cross-domain benchmarks and short-answer financial questions.
 
-## Contribute results
+## Submit experiment results
 
-1. Open the [submission form](https://posture627k.github.io/llm-distillation-results/submit.html?lang=en). Enter your GitHub username, model version and measurements. The form calculates accuracy and other derived metrics.
-2. Choose a paired comparison if you have a comparable baseline on the same questions. Otherwise, submit a single run. Check the preview and download the JSON. You can import it later to make corrections.
-3. After accepting an invitation, create a branch in this repository. Others can [fork the repository](https://github.com/Posture627K/llm-distillation-results/fork) first. Only add or correct your own JSON files under `results/your-username/`. For example, `ant-Zhang` uses [results/ant-Zhang/](results/ant-Zhang/). The folder, filename prefix and `author` must match the pull request author’s GitHub username exactly, including case.
-4. Open a pull request against this repository’s `main` branch. Once checks pass, any conflicts are resolved and [Posture627K](https://github.com/Posture627K) approves, the results merge automatically and the site and dataset update.
+Export JSON using the templates below, with one file per method, dataset and run. You can also use the [optional form](https://posture627k.github.io/llm-distillation-results/submit.html?lang=en) to enter, preview or check results. The platform calculates accuracy and other derived metrics.
 
-Use one file per method and dataset. You can do everything in the browser. **Files on public branches, in forks and in pull requests are visible to everyone before review.** Check permissions and remove sensitive content before uploading.
+**After accepting the invitation and completing [initial setup](CONTRIBUTING.en.md#submit-json-in-batches), `ant-Zhang`** can run this command from the repository root. Replace the sample path with the actual one.
+
+```sh
+node scripts/submit-results.mjs /path/to/results/*.json
+```
+
+The script uses your own GitHub login to submit files to `results/ant-Zhang/` on `ant-Zhang-results` and open or reuse a pull request. Pass file paths or a directory. Use `--check` for local validation only and `--update` to confirm corrections to existing filenames.
+
+**For web uploads**, use the [dedicated upload page](https://github.com/Posture627K/llm-distillation-results/upload/ant-Zhang-results/results/ant-Zhang) and commit directly to `ant-Zhang-results`. For the first batch and after each merge, sign in as `ant-Zhang`, open the [branch comparison](https://github.com/Posture627K/llm-distillation-results/compare/main...ant-Zhang-results?expand=1) and click **Create pull request**. An existing open pull request updates automatically.
+
+Other contributors can create a branch or [fork the repository](https://github.com/Posture627K/llm-distillation-results/fork) and open a pull request against `main`. Only add or correct your own JSON in `results/your-username/`. The folder name, filename prefix and `author` must match the pull request author's username exactly, including case.
+
+Once checks pass, conflicts are resolved and [Posture627K](https://github.com/Posture627K) approves, the results merge into `main` automatically and the site and dataset update.
+
+**Files on public branches, in forks and in pull requests are visible to everyone before review.** Check permissions and remove sensitive content before uploading.
 
 | Evaluation | What to include | Example |
 | --- | --- | --- |

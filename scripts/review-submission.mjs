@@ -26,6 +26,7 @@ export function review(event) {
   const pr = JSON.parse(api(pull));
   if (pr.state !== 'open' || pr.base.repo.id !== event.repository.id || pr.base.ref !== 'main') return;
   const head = pr.head.sha;
+  const fixed = pr.head.repo?.id === event.repository.id && pr.head.ref === 'ant-Zhang-results';
   const base = git('rev-parse', 'HEAD');
   if (pr.base.sha !== base || (!signal && event.pull_request.head.sha !== head))
     throw Error('请求已更新，请检查最新版本。');
@@ -39,6 +40,8 @@ export function review(event) {
     if (check) api('/check-runs/' + check, '--method', 'PATCH', '-f', 'status=completed', '-f', 'conclusion=' + conclusion);
   };
   try {
+    if (fixed && (pr.user.id !== 178395963 || pr.user.login !== 'ant-Zhang'))
+      throw Error('固定投稿分支只允许 ant-Zhang 本人发起审核。');
     if (event.action === 'synchronize' && ![pr.user.id, owner].includes(event.sender.id))
       throw Error('请由投稿人本人更新分支。');
     git('fetch', '--no-tags', '--no-recurse-submodules', 'origin', 'refs/pull/' + number + '/head');
@@ -57,8 +60,9 @@ export function review(event) {
     console.log('等待 Posture627K 批准当前提交。');
     return;
   }
-  // Only a validated integer and object ID can cross the job boundary.
-  appendFileSync(process.env.GITHUB_OUTPUT, 'number=' + number + '\nhead=' + head + '\n');
+  // Preserve the fixed branch's ancestry so it can fast-forward after a merge.
+  appendFileSync(process.env.GITHUB_OUTPUT, 'number=' + number + '\nhead=' + head +
+    '\nmethod=' + (fixed ? 'merge' : 'squash') + '\n');
 }
 
 if (process.env.GITHUB_ACTIONS === 'true' && process.argv[1]?.endsWith('/review-submission.mjs')) {

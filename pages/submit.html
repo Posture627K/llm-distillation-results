@@ -103,7 +103,8 @@ button.primary:hover{background:var(--dark)}
 ol{padding-left:1.4em;color:var(--muted);font-size:13px;margin:8px 0 0}
 li+li{margin-top:6px}
 .guide{border-top:1px solid var(--line);margin-top:19px;padding-top:16px}
-.guide a{text-decoration:underline;text-underline-offset:3px}
+.guide a,#directUpload a{text-decoration:underline;text-underline-offset:3px}
+#directUpload code{display:block;overflow-wrap:anywhere;margin:4px 0 10px}
 #resultPath{display:block;overflow-wrap:anywhere;background:var(--surface);border-radius:6px;padding:8px;margin:6px 0;font:12px/1.5 monospace}
 @media(max-height:715px){aside{position:static}}
 @media(max-width:900px){
@@ -170,13 +171,13 @@ li+li{margin-top:6px}
   <div class="intro">
     <div>
       <h1 data-en="Submit experiment results">提交实验结果</h1>
-      <p data-en="Use one file per method and dataset. Download the JSON file, then submit it for review on GitHub.">每个文件记录一个方案在一个题集上的结果。填写后下载 JSON，通过 GitHub 提交审核。</p>
+      <p data-en="Already have a valid JSON file? Follow the submission guide to upload it directly. This form is optional and generates one file per method and dataset.">已有符合格式的 JSON？可按提交指南直接上传，无需填表。也可以用本表生成 JSON，每个方案在每个题集上各存一份。</p>
     </div>
     <div class="row">
       <button type="button" id="importButton" data-en="Import JSON">导入 JSON</button>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
       <a href="https://github.com/Posture627K/llm-distillation-results/tree/main/templates" target="_blank" rel="noopener noreferrer" data-en="Examples ↗">示例文件 ↗</a>
-      <a id="submissionGuide" href="https://github.com/Posture627K/llm-distillation-results/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-en="Submission guide ↗">格式与提交要求 ↗</a>
+      <a id="submissionGuide" href="https://github.com/Posture627K/llm-distillation-results/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-en="Submission guide ↗">提交指南 ↗</a>
     </div>
   </div>
   <p id="importStatus" role="status" hidden></p>
@@ -189,8 +190,15 @@ li+li{margin-top:6px}
           <span data-en="Experiment details">实验信息</span>
         </h2>
         <div class="grid">
-          <label><span data-en="GitHub username of the PR author">发起 PR 的 GitHub 用户名</span><input id="author" placeholder="保留大小写，不带 @" data-en-placeholder="Match capitalization, omit @" spellcheck="false" autocapitalize="none" required></label>
+          <label><span data-en="Author’s GitHub username">结果作者的 GitHub 用户名</span><input id="author" placeholder="保留大小写，不带 @" data-en-placeholder="Match capitalization, omit @" spellcheck="false" autocapitalize="none" required></label>
           <label><span data-en="Evaluation date">评测日期</span><input id="date" type="date" required></label>
+          <div class="wide alert" id="directUpload" hidden>
+            <strong data-en="Submit as ant-Zhang">使用 ant-Zhang 提交</strong>
+            <span data-en="Files are public before review. Choose one option.">文件在审核前就已公开。以下两种方式任选一种。</span>
+            <p data-en="From the repository root on your computer, replace the example path and run this command to create or update your pull request automatically.">在本机仓库根目录运行以下命令，自动创建或更新 PR。请将示例路径换成自己的 JSON 路径。</p>
+            <code dir="ltr">node scripts/submit-results.mjs /path/to/results/*.json</code>
+            <span data-en="On GitHub, ">在 GitHub 网页上</span><a id="uploadJson" href="https://github.com/Posture627K/llm-distillation-results/upload/ant-Zhang-results/results/ant-Zhang" target="_blank" rel="noopener noreferrer" data-en="upload JSON ↗">上传 JSON ↗</a><span data-en=" and commit directly to ant-Zhang-results. An open PR updates automatically. Otherwise, ">，直接提交到 ant-Zhang-results 分支。已有待审 PR 会自动更新。若没有，请</span><a id="openRequest" href="https://github.com/Posture627K/llm-distillation-results/compare/main...ant-Zhang-results?expand=1" target="_blank" rel="noopener noreferrer" data-en="compare branches ↗">打开分支比较页 ↗</a><span data-en=" and click Create pull request.">，点击 Create pull request。</span>
+          </div>
           <label><span data-en="Category">实验分类</span><select id="cat" required><option value="" data-en="Select a category">选择分类</option></select></label>
           <label><span data-en="Status">完成状态</span><select id="status" required><option value="" data-en="Select a status">选择状态</option><option value="已完成" data-en="Complete">已完成</option><option value="阶段结果" data-en="Interim results">阶段结果</option></select></label>
           <label><span data-en="Study">实验组</span><input id="study" placeholder="如 千问医学选择题自蒸馏" data-en-placeholder="e.g. Qwen medical QA" required></label>
@@ -261,8 +269,9 @@ li+li{margin-top:6px}
         <code id="resultPath" dir="ltr"></code>
         <ol>
           <li data-en="Only change JSON files in your own folder. For a new run with the same filename, add test conditions before the date.">只修改自己目录的 JSON。新实验如重名，请在文件名的日期前补充测试条件。</li>
-          <li><span data-en="Collaborators can open ">协作者打开</span><a id="resultsFolder" href="https://github.com/Posture627K/llm-distillation-results/tree/main/results" target="_blank" rel="noopener noreferrer">结果目录</a><span data-en=", choose Add file → Upload files and commit to a new branch. Others can ">，选择 Add file → Upload files，提交到新分支。其他人请先</span><a href="https://github.com/Posture627K/llm-distillation-results/fork" target="_blank" rel="noopener noreferrer" data-en="fork the repository">创建 Fork</a><span data-en=" and use the same path there.">，再按上方路径上传。</span></li>
-          <li><span data-en="Open a pull request against ">向</span><a href="https://github.com/Posture627K/llm-distillation-results/pulls" target="_blank" rel="noopener noreferrer" data-en="main in the original repository">原仓库的 main 分支</a><span data-en=". Once checks pass and Posture627K approves, the site updates automatically on merge.">发起 Pull Request。检查通过后由 Posture627K 审核，合并后网站自动更新。</span></li>
+          <li id="directSteps" hidden><span data-en="Use the ">可用</span><a href="#directUpload" data-en="local command">本机命令</a><span data-en=" or ">提交，或</span><a id="uploadLink" target="_blank" rel="noopener noreferrer" data-en="upload JSON ↗">上传 JSON ↗</a><span data-en=" to ant-Zhang-results. After a web upload, ">到 ant-Zhang-results 分支。网页上传后，若没有待审 PR，请</span><a id="requestLink" target="_blank" rel="noopener noreferrer" data-en="click Create pull request ↗">点击 Create pull request ↗</a><span data-en=" if no PR is open. The site updates automatically after checks pass and Posture627K approves.">。检查通过并经 Posture627K 批准后，网站自动更新。</span></li>
+          <li id="branchSteps"><span data-en="Collaborators can open ">协作者打开</span><a id="resultsFolder" href="https://github.com/Posture627K/llm-distillation-results/tree/main/results" target="_blank" rel="noopener noreferrer">结果目录</a><span data-en=", choose Add file → Upload files and commit to a new branch. Others can ">，选择 Add file → Upload files，提交到新分支。其他人请先</span><a href="https://github.com/Posture627K/llm-distillation-results/fork" target="_blank" rel="noopener noreferrer" data-en="fork the repository">创建 Fork</a><span data-en=" and use the same path there.">，再按上方路径上传。</span></li>
+          <li id="prSteps"><span data-en="Open a pull request against ">向</span><a href="https://github.com/Posture627K/llm-distillation-results/pulls" target="_blank" rel="noopener noreferrer" data-en="main in the original repository">原仓库的 main 分支</a><span data-en=". Once checks pass and Posture627K approves, the site updates automatically on merge.">发起 Pull Request。检查通过后由 Posture627K 审核，合并后网站自动更新。</span></li>
         </ol>
       </div>
     </aside>
@@ -274,6 +283,8 @@ li+li{margin-top:6px}
 (()=>{
   const el=id=>document.getElementById(id);
   const form=el('entry');
+  el('uploadLink').href=el('uploadJson').href;
+  el('requestLink').href=el('openRequest').href;
   const fields=['author','date','cat','study','name','model','panel','scope','status','description','hardware','scoring','timing','limit','note'];
   const storageKey='experiment-language';
   const url=new URL(location.href);
@@ -373,6 +384,9 @@ li+li{margin-top:6px}
     const issues=validate(record,lang);
     const folder=el('resultsFolder');
     const login=issues.author?'':record.author;
+    const direct=login==='ant-Zhang';
+    el('directUpload').hidden=el('directSteps').hidden=!direct;
+    el('branchSteps').hidden=el('prSteps').hidden=direct;
     folder.href='https://github.com/Posture627K/llm-distillation-results/tree/main/results'+(login?'/'+login:'');
     folder.textContent=login?t('自己的目录','your folder'):t('结果目录','the results folder');
     const file=login&&!issues.name&&!issues.panel&&!issues.date?filename(record):t('文件名.json','filename.json');

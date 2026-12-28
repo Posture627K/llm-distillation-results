@@ -68,6 +68,10 @@ export function checkFile(file, dir=join(root,'results')) {
   return readSubmission(path,login);
 }
 
+export function recordIdentity(r) {
+  return JSON.stringify([r.author,r.date,r.study,r.name,r.model,r.panel,r.scope,r.ref]).normalize('NFKC').toLowerCase();
+}
+
 export function collect(dir) {
   const result = [], seen = new Map(), failures = [];
   for (const login of entries(dir)) {
@@ -85,7 +89,7 @@ export function collect(dir) {
             continue;
           }
           const r = readSubmission(path,login);
-          const identity = JSON.stringify([r.author,r.date,r.study,r.name,r.model,r.panel,r.scope,r.ref]).normalize('NFKC').toLowerCase();
+          const identity = recordIdentity(r);
           if (seen.has(identity)) throw Error('与 '+seen.get(identity)+' 重复。更正请修改原文件，多次运行请在方案名写明区别。');
           seen.set(identity,source);
           result.push({...r, timingMode:r.timing, timing:r.timing==='整答'?'':r.timing,

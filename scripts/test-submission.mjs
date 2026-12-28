@@ -1,12 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { filename } from './build.mjs';
 import { validateChanges } from './check-submission.mjs';
 import { ownerApproved } from './review-submission.mjs';
+import { prepare, submit } from './submit-results.mjs';
 
 const login = 'ant-Zhang';
 const template = JSON.parse(readFileSync(new URL('../templates/paired.json',import.meta.url),'utf8'));
@@ -16,6 +17,58 @@ const correction = {...original,note:'补充评测环境说明'};
 const other = {...original,author:'Posture627K'};
 const file = record => 'results/'+record.author+'/'+filename(record);
 const change = record => [file(record),JSON.stringify(record)];
+
+test('批量命名保留规范文件名，拒绝重复和冒名结果',t=>{
+  const dir = mkdtempSync(join(tmpdir(),'upload-test-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const custom = filename(original).replace('千问','复测千问');
+  writeFileSync(join(dir,custom),JSON.stringify(original));
+  writeFileSync(join(dir,'result.json'),JSON.stringify(addition));
+  const paths=prepare([dir]).map(f=>f.path).sort();
+  assert.deepEqual(paths,['results/ant-Zhang/'+custom,file(addition)].sort());
+  writeFileSync(join(dir,'copy.json'),JSON.stringify(addition));
+  assert.throws(()=>prepare([dir]),/重复/);
+  writeFileSync(join(dir,'copy.json'),JSON.stringify(other));
+  assert.throws(()=>prepare([dir]),/署名/);
+});
+
+test('使用投稿人自己的授权整批提交，重复推送复用 PR，覆盖前须指定 --update',()=>{
+  const user={id:178395963,login};
+  const files=[original,addition].map((r,i)=>({path:file(r),oid:String(i).repeat(40),contents:Buffer.from(JSON.stringify(r)).toString('base64')}));
+  const base='a'.repeat(40);
+  let tree=[], target=base, commits=0, prs=0, open=[];
+  const api=(route,body)=>{
+    if(route==='user')return user;
+    if(route.endsWith('/git/ref/heads/ant-Zhang-results'))return {object:{sha:target}};
+    if(route.includes('/compare/main...'))return {ahead_by:commits,behind_by:0};
+    if(route.includes('/git/trees/'))return {tree};
+    if(route.includes('/pulls?'))return open;
+    if(route==='graphql'){
+      const input=body.variables.input;
+      assert.equal(input.expectedHeadOid,target);
+      assert.equal(input.branch.branchName,'ant-Zhang-results');
+      assert.equal(input.fileChanges.additions.length,commits?1:2);
+      tree=files.map(f=>({path:f.path,sha:f.oid,mode:'100644'}));
+      target=String(++commits).repeat(40);
+      return {data:{createCommitOnBranch:{commit:{oid:target}}}};
+    }
+    assert.ok(route.endsWith('/pulls'));
+    assert.equal(body.head,'ant-Zhang-results');
+    assert.equal(body.base,'main');
+    prs++;
+    open=[{user,html_url:'https://example.invalid/review'}];
+    return open[0];
+  };
+  assert.throws(()=>submit(files,false,()=>({id:123,login})),/登录/);
+  assert.match(submit(files,false,api),/等待/);
+  assert.match(submit(files,false,api),/等待/);
+  assert.equal(commits,1);
+  tree[0].sha='a'.repeat(40);
+  assert.throws(()=>submit(files,false,api),/--update/);
+  assert.match(submit(files,true,api),/等待/);
+  assert.equal(commits,2);
+  assert.equal(prs,1);
+});
 
 test('只有仓库所有者对当前提交的有效批准才允许合并',()=>{
   const head = 'a'.repeat(40);
