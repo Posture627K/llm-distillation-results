@@ -11,7 +11,7 @@ name: 实验提交检查与合并
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.workflow_run.display_title || format('Review #{0}', github.event.number) }}
+  group: "${{ github.workflow }}-${{ github.event.workflow_run.display_title || format('Review #{0}', github.event.number) }}"
   cancel-in-progress: false
 
 jobs:
