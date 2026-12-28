@@ -1,18 +1,20 @@
+**中文** · [English](CONTRIBUTING.en.md)
+
 # 实验结果提交指南
 
-[在线填写或检查 JSON](https://posture627k.github.io/llm-distillation-results/提交结果.html) · [同题对照模板](模板/同题对照.json) · [单组评测模板](模板/单组评测.json) · [查看实验平台](https://posture627k.github.io/llm-distillation-results/)
+[在线填写或检查 JSON](https://posture627k.github.io/llm-distillation-results/submit.html?lang=zh) · [同题对照模板](templates/paired.json) · [单组评测模板](templates/single.json) · [查看实验平台](https://posture627k.github.io/llm-distillation-results/?lang=zh)
 
 ## 第一次提交
 
 1. **先确认数据可以公开。** 只提交汇总数值和必要的方法说明。去掉个人信息、患者材料、原题、逐题答卷、内部路径、凭据和未获授权的内容。文件一旦推到公开 Fork 或 Pull Request 就可能被访问，即使后来没有合并。
 2. **填写表单。** 选择同题对照或单组评测，录入原始计数。表单在本机检查、预览和导出。提交到 GitHub 前，请自行复核结果。也可以下载模板、逐项替换后用「导入 JSON」检查。模板内的数字均为演示值。
-3. **上传到自己的副本。** [创建 Fork](https://github.com/Posture627K/llm-distillation-results/fork)。已有 Fork 时先用「Sync fork」同步。进入自己副本里的 `实验结果/`，选择「Add file → Upload files」，上传下载的 JSON 并提交。也可以选「Create new file」，输入文件名并粘贴复制的 JSON。
+3. **上传到自己的副本。** [创建 Fork](https://github.com/Posture627K/llm-distillation-results/fork)。已有 Fork 时先用「Sync fork」同步。进入自己副本里的 `results/`，选择「Add file → Upload files」，上传下载的 JSON 并提交。也可以选「Create new file」，输入文件名并粘贴复制的 JSON。
 4. **请求合并。** 在副本中选择「Contribute → Open pull request」，目标为 `Posture627K/llm-distillation-results` 的 `main`。标题写清模型、方法和题集，例如「补充千问医学短答蒸馏的开发集评测」。说明覆盖范围、主要限制和代交情况。
 5. **查看检查结果。** 失败时在「Checks」查看文件名、字段及错误提示，在同一分支修正即可。维护者审核并合并后，平台自动更新。用 `@你的GitHub用户名` 搜索并复核署名与数据。
 
 ## 记录如何拆分
 
-- 每个 UTF-8 JSON 文件保存一个对象，最多 64 KiB。直接放在 [实验结果](实验结果/) 下。不同题集、模型版本、推理配置或独立重复实验分别保存。
+- 每个 UTF-8 JSON 文件保存一个对象，最多 64 KiB。直接放在 [实验结果](results/) 下。不同题集、模型版本、推理配置或独立重复实验分别保存。
 - 使用表单给出的文件名，格式为 `GitHub用户名_方案名称_题集_YYYY-MM-DD.json`。前缀与 `author` 大小写一致，末尾日期与 `date` 一致。中间可加中文说明，限文字、数字、点、短横线和下划线。
 - 实验组写研究问题，方案名写模型和方法。例如「医学选择题的短答蒸馏」与「千问独立重答错题蒸馏」。避免只有内部编号。不同随机种子可在方案名中写明「随机种子 42」等实际条件。
 - **更正已有结果**时修改自己的原文件，在 Pull Request 中注明旧值、新值和原因。若改动署名或日期，请同步重命名文件。相同作者、日期、实验组、方案、模型、题集、评测范围和对照名称的记录会被视为重复。请勿覆盖他人的记录或修改历史快照。
@@ -69,11 +71,11 @@
 安装 Node.js 24 后在仓库根目录运行。第一条命令检查目录内全部结果，第二条生成本地预览。无需安装依赖。
 
 ```sh
-node 工具/生成网站.mjs --检查
-node 工具/生成网站.mjs
+node scripts/build.mjs --check
+node scripts/build.mjs
 ```
 
-如要单独检查一个文件，可把路径追加到 `--检查` 后。整目录检查还会检查重复记录。请勿将生成的 `公开网页/` 加入版本库。
+如要单独检查一个文件，可把路径追加到 `--check` 后。整目录检查还会检查重复记录。请勿将生成的 `dist/` 加入版本库。
 
 ## 维护者审核
 

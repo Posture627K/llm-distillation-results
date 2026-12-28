@@ -1,11 +1,11 @@
-## 本次变更
+## Changes
 
-请说明研究对象、方法、评测范围和主要限制。若为更正，请列出原记录和更正原因。纯代码或文档变更可以删除下方清单，附上验证方式。
+Describe the model, method, evaluation scope and limitations in Chinese or English. For corrections, include the old and new values and the reason for the change. For code or documentation changes, replace the checklist below with your test results.
 
-## 结果提交自查
+## Results checklist
 
-- [ ] 我只在 `实验结果/` 新增或更正自己的 JSON，署名与 GitHub 账号一致。若为代交，已征得作者同意并说明。
-- [ ] 已检查公开权限与隐私，移除原题、逐条作答、个人信息、内部路径和凭据。
-- [ ] 已写明模型版本、题集与样本范围、方法、设备、评分和计时规则。未测指标填 `null`。
-- [ ] 同题对照使用相同题目和评分规则，运行条件可比。没有合适对照时选择单组评测。
-- [ ] 已替换示例内容，核实原始计数、秒和每题平均输出词元数。阶段结果已说明覆盖范围。
+- [ ] I only added or corrected my own JSON files in `results/`. I have permission for any submission I made on behalf of another author.
+- [ ] The files are approved for public release. I removed raw questions, individual answers, personal details, internal paths and credentials.
+- [ ] I documented the model version, data subset, method, environment, scoring rules and timing scope. Missing optional metrics are `null`.
+- [ ] Paired runs use the same questions and scoring rules under comparable conditions. Unmatched runs are marked as single runs.
+- [ ] I replaced all example data, verified counts, seconds and output tokens per question, and stated the coverage of interim results.

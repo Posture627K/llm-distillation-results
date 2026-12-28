@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title data-en="Submit results · Distillation Lab">提交实验结果 · 蒸馏实验室</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --blue:#405be0;--dark:#304ac8;--light:#eef2ff;--ink:#192339;--muted:#5e6d85;
+  --line:#e0e6f0;--surface:#f6f8fc;--red:#ae3533;--green:#007256;
+  font:14px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  color:#344057;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased
+}
+body,h1,h2,p,dl,dd,fieldset{margin:0}
+body{background:var(--surface)}
+[hidden]{display:none!important}
+h1,h2,strong{color:var(--ink);font-weight:650}
+a{color:var(--dark);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid #829bff;outline-offset:3px}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,.brand,nav a,.intro,.row,.actions,.check{display:flex;align-items:center;gap:10px}
+nav,.intro,.row{justify-content:space-between}
+nav{min-height:66px}
+nav .brand{margin-right:auto}
+#language{color:var(--dark);min-height:34px;padding:5px 11px;gap:6px}
+#language svg{width:16px;height:16px}
+#language:hover{background:var(--light)}
+html:lang(en) .intro p{max-width:650px}
+html:lang(en) .mode span{padding-inline:10px}
+html:lang(en) th{overflow-wrap:anywhere}
+html:lang(en) .actions button{padding-inline:9px}
+html:lang(en) .grid label{min-width:0}
+.brand{font-size:18px;font-weight:700;color:#182342}
+nav a{font-size:13px;gap:6px}
+svg{flex:none}
+.intro{margin:28px 0 23px;gap:18px;flex-wrap:wrap}
+h1{font-size:27px;letter-spacing:.01em}
+#importStatus{color:var(--muted);margin:-6px 0 18px;overflow-wrap:anywhere}
+#importStatus.fail{color:var(--red)}
+.intro p{margin-top:4px;color:var(--muted)}
+form{display:grid;grid-template-columns:minmax(0,1fr) 324px;align-items:start;gap:22px;margin-bottom:46px}
+section,aside{border:1px solid var(--line);background:white;border-radius:14px;box-shadow:0 2px 5px #19275203;padding:24px;min-width:0}
+section+section{margin-top:18px}
+h2{font-size:17px;display:flex;align-items:center;gap:9px}
+h2 svg{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-top:17px}
+.wide{grid-column:1/-1}
+label,.caption{display:block;font-size:13px;font-weight:550;color:#344057}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input:not([type=checkbox],[type=radio]),select,textarea{
+  width:100%;min-width:0;min-height:41px;background:white;border:1px solid #d3dbe9;
+  border-radius:8px;padding:8px 11px;margin-top:5px;display:block;font-weight:400
+}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{color:#8290a6}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#829bff!important;box-shadow:0 0 0 3px #405be018}
+select,button,input[type=checkbox],.mode label{cursor:pointer}
+input:disabled{background:var(--surface)!important;color:var(--muted)}
+small,.help{font-size:12px;font-weight:400;color:var(--muted)}
+.help{margin-top:8px;font-size:13px}
+.row{flex-wrap:wrap}
+.mode{display:flex;gap:2px;padding:3px;background:#edf1f8;border:0;border-radius:9px}
+.mode label{position:relative}
+.mode input{position:absolute;opacity:0;width:1px;height:1px}
+.mode span{display:block;padding:5px 12px;border-radius:7px;color:var(--muted)}
+.mode input:checked+span{color:var(--dark);font-weight:600;background:white;box-shadow:0 1px 4px #1c37671a}
+.mode input:focus-visible+span{outline:3px solid #829bff}
+table{width:100%;border-collapse:collapse;margin:16px 0 12px;text-align:left;table-layout:fixed}
+th{font-size:13px;font-weight:550}
+thead th{background:var(--surface);color:var(--muted);padding:8px}
+thead th:first-child{width:32%;border-radius:7px 0 0 7px}
+thead th:last-child{border-radius:0 7px 7px 0}
+tbody th{padding:8px 6px 8px 0}
+td{padding:4px 4px 0;vertical-align:top}
+td input[type=number]{padding:6px 9px}
+.check{gap:8px;align-items:flex-start;cursor:pointer}
+.check input{flex:none;width:16px;height:16px;margin:3px 0 0;accent-color:var(--blue)}
+aside{position:sticky;top:18px;padding:22px}
+dl{margin:15px 0 18px}
+dl div{display:flex;gap:12px;align-items:baseline;justify-content:space-between;padding:9px 0;border-bottom:1px solid #edf0f6}
+dt{font-size:13px;color:var(--muted)}
+dd{color:var(--ink);font-weight:600;text-align:right;overflow-wrap:anywhere}
+#accuracy{font-size:24px;color:var(--dark);line-height:1.3}
+.alert{border-radius:9px;background:var(--light);padding:12px;color:#354b85;font-size:13px}
+.actions{margin:18px 0 8px;gap:8px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border:1px solid #d3dbe9;background:white;font-weight:550;font-size:13px;border-radius:8px;min-height:40px}
+button:hover{color:var(--dark);border-color:#a9bdff}
+button.primary{flex:1;background:var(--blue);color:white;border-color:var(--blue)}
+button.primary:hover{background:var(--dark)}
+#message,#errors{font-size:13px;overflow-wrap:anywhere}
+#message{color:var(--green)}
+#message.fail,#errors,.error{color:var(--red)}
+[aria-invalid=true]{border-color:#d96561!important}
+.error{display:block;margin-top:4px;font-size:12px;line-height:1.5;font-weight:400;overflow-wrap:anywhere}
+#errors:not(:empty){margin-top:15px;background:#fff1ef;padding:10px;border-radius:8px}
+#manual{font:12px/1.5 monospace}
+ol{padding-left:1.4em;color:var(--muted);font-size:13px;margin:8px 0 0}
+li+li{margin-top:6px}
+.guide{border-top:1px solid var(--line);margin-top:19px;padding-top:16px}
+.guide a{text-decoration:underline;text-underline-offset:3px}
+@media(max-height:715px){aside{position:static}}
+@media(max-width:900px){
+  form{grid-template-columns:minmax(0,1fr);gap:18px}
+  aside{position:static}
+  .wrap{max-width:730px}
+}
+@media(max-width:580px){
+  .wrap{width:calc(100% - 24px)}
+  nav{min-height:58px;gap:8px}
+  #language{padding-inline:8px}
+  html:lang(en) .actions .primary svg{display:none}
+  html:lang(en) td input[type=number]{font-size:14px}
+  .brand{font-size:16px}
+  .intro{margin:20px 0 16px;gap:12px}
+  h1{font-size:23px}
+  .intro p{font-size:13px}
+  .intro .row{justify-content:flex-start;gap:12px}
+  html:lang(en) input::placeholder,html:lang(en) textarea::placeholder{font-size:14px}
+  html:lang(en) #scoring,html:lang(en) #note{min-height:92px}
+  section,aside{padding:17px 14px}
+  .grid{grid-template-columns:minmax(0,1fr);gap:13px}
+  .mode span{padding:5px 9px}
+  input,textarea,select{font-size:16px}
+  td input[type=number]{padding:5px}
+  tbody th,thead th{font-size:12px;line-height:1.5}
+  td{padding:3px 2px 0}
+  th small{display:block}
+}
+@media(max-width:390px){
+  .brand svg{width:26px;height:26px}
+  .brand{gap:5px;font-size:15px}
+  #language svg{display:none}
+  html:lang(en) .actions{flex-wrap:wrap}
+  html:lang(en) .actions button{padding-inline:6px;font-size:12px}
+  html:lang(en) td input::placeholder{font-size:12px}
+}
+@media(max-width:340px){
+  .brand svg{display:none}
+  html:lang(en) .actions button{flex:1;white-space:nowrap}
+  html:lang(en) td input::placeholder{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="站点导航" data-en-aria-label="Site navigation">
+    <a class="brand" href="./">
+      <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="m2 25 18-9 18 9-18 9z" fill="#283bb5"/>
+        <path d="m2 19 18-9 18 9-18 9z" fill="#5366f5"/>
+        <path d="m2 13 18-9 18 9-18 9z" fill="#869bff"/>
+        <path d="m12 13 8-4 8 4-8 4z" fill="white"/>
+      </svg><span data-en="Distillation Lab">蒸馏实验室</span>
+    </a>
+    <a href="./"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span data-en="Overview">返回实验总览</span></a>
+    <button type="button" id="language" aria-label="Switch to English">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></svg>
+      <span id="languageName" lang="en">English</span>
+    </button>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1 data-en="Submit experiment results">提交实验结果</h1>
+      <p data-en="Use one file per method and dataset. Download the JSON file, then submit it for review on GitHub.">每个文件记录一个方案在一个题集上的结果。填写后下载 JSON，通过 GitHub 提交审核。</p>
+    </div>
+    <div class="row">
+      <button type="button" id="importButton" data-en="Import JSON">导入 JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <a href="https://github.com/Posture627K/llm-distillation-results/tree/main/templates" target="_blank" rel="noopener noreferrer" data-en="Examples ↗">示例文件 ↗</a>
+      <a id="submissionGuide" href="https://github.com/Posture627K/llm-distillation-results/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-en="Submission guide ↗">格式与提交要求 ↗</a>
+    </div>
+  </div>
+  <p id="importStatus" role="status" hidden></p>
+  <noscript>请启用 JavaScript 以在本地校验并下载结果。 <span lang="en">Enable JavaScript to validate and download your results locally.</span></noscript>
+  <form id="entry" autocomplete="off" novalidate>
+    <div>
+      <section>
+        <h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6l2 2h8v13H4zM8 12h8m-8 4h5"/></svg>
+          <span data-en="Experiment details">实验信息</span>
+        </h2>
+        <div class="grid">
+          <label><span data-en="GitHub username">GitHub 用户名</span><input id="author" placeholder="不带 @，用于公开署名" data-en-placeholder="Public username without @" spellcheck="false" autocapitalize="none" required></label>
+          <label><span data-en="Evaluation date">评测日期</span><input id="date" type="date" required></label>
+          <label><span data-en="Category">实验分类</span><select id="cat" required><option value="" data-en="Select a category">选择分类</option></select></label>
+          <label><span data-en="Status">完成状态</span><select id="status" required><option value="" data-en="Select a status">选择状态</option><option value="已完成" data-en="Complete">已完成</option><option value="阶段结果" data-en="Interim results">阶段结果</option></select></label>
+          <label><span data-en="Study">实验组</span><input id="study" placeholder="如 千问医学选择题自蒸馏" data-en-placeholder="e.g. Qwen medical QA" required></label>
+          <label><span data-en="Method name">方案名称</span><input id="name" placeholder="如 千问独立重答错题蒸馏" data-en-placeholder="e.g. Qwen short-answer tuning" required></label>
+          <label><span data-en="Model and version">模型与版本</span><input id="model" placeholder="写明底座、参数规模及版本" data-en-placeholder="Base model, size and version" required></label>
+          <label><span data-en="Dataset">题集分类</span><select id="panel" required><option value="" data-en="Select a dataset">选择题集</option></select></label>
+          <label class="wide"><span data-en="Evaluation scope">评测范围</span><input id="scope" placeholder="题集版本、切分与样本范围" data-en-placeholder="Dataset version, split and sample" required></label>
+        </div>
+      </section>
+      <section>
+        <div class="row">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 3v17h17M9 15v-4m5 4V5m5 10V8"/></svg>
+            <span data-en="Measurements">评测数据</span>
+          </h2>
+          <fieldset class="mode" aria-label="评测类型" data-en-aria-label="Evaluation type">
+            <label><input type="radio" name="mode" id="pairedMode" checked><span data-en="Paired comparison">同题对照</span></label>
+            <label><input type="radio" name="mode" id="singleMode"><span data-en="Single run">单组评测</span></label>
+          </fieldset>
+        </div>
+        <p class="help" data-en="Enter raw measurements. Accuracy is calculated automatically. Leave optional fields blank if unmeasured. Enter 0 only for a measured zero.">填写原始数值，准确率由页面计算。选填数据未测时请留空，实测为零请填 0。</p>
+        <div class="grid">
+          <label><span data-en="Timing mode">计时范围</span><select id="timing" required><option value="" data-en="Select a timing mode">选择计时范围</option><option value="整答" data-en="Full response">整答</option><option value="仅计生成" data-en="Generation only">仅计生成</option><option value="未计时" data-en="Not measured">未计时</option></select></label>
+          <label data-paired><span data-en="Baseline model or method">对照模型或方案</span><input id="ref" placeholder="写明同题对照的模型与版本" data-en-placeholder="Baseline model and version" required></label>
+        </div>
+        <table aria-label="各方案原始评测数据" data-en-aria-label="Raw measurements for each run">
+          <thead><tr><th scope="col" data-en="Metric">测量项</th><th scope="col" data-en="This run">本方案</th><th scope="col" data-paired data-en="Baseline">同题对照</th></tr></thead>
+          <tbody id="metrics"></tbody>
+        </table>
+        <label class="check" data-paired><input type="checkbox" id="paired" required><span data-en="I confirm that both runs used the same questions and scoring rules under comparable conditions.">我已确认两组使用同一批题目、相同评分规则和可比的测试条件。</span></label>
+      </section>
+      <section>
+        <h2>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v6h5M8 13h8m-8 4h6"/></svg>
+          <span data-en="Reproducibility">复现条件</span>
+        </h2>
+        <div class="grid">
+          <label class="wide"><span data-en="Method description">方法说明</span><textarea id="description" rows="3" placeholder="说明训练或推理方法、关键配置，以及相对基线做了哪些修改。" data-en-placeholder="Describe training or inference, key settings and changes from the baseline." required></textarea></label>
+          <label class="wide"><span data-en="Hardware and inference setup">设备与推理环境</span><input id="hardware" placeholder="卡型与数量、框架、精度、并发数" data-en-placeholder="GPUs, precision and concurrency" required></label>
+          <label class="wide"><span data-en="Scoring rules">评分规则</span><textarea id="scoring" rows="2" placeholder="如何提取答案、判对，以及如何处理截断和无效回答。" data-en-placeholder="Explain how you extract and score answers and handle invalid or truncated output." required></textarea></label>
+          <label class="wide"><span data-en="Scope and limitations">适用条件与限制</span><input id="limit" placeholder="如 仅覆盖去重后的简体中文单选题" data-en-placeholder="e.g. Single-choice items only" required></label>
+          <label class="wide"><span data-en="Notes">补充说明</span> <small data-en="Optional">选填</small><textarea id="note" rows="2" placeholder="例如阶段结果的覆盖比例、随机种子或复测情况。" data-en-placeholder="Include coverage for interim results, random seeds or repeat runs."></textarea></label>
+        </div>
+      </section>
+    </div>
+    <aside aria-label="结果预览与导出" data-en-aria-label="Preview and export results">
+      <h2 data-en="Results preview">结果预览</h2>
+      <dl>
+        <div><dt data-en="Accuracy">本方案准确率</dt><dd id="accuracy">—</dd></div>
+        <div data-paired><dt data-en="Baseline accuracy">对照准确率</dt><dd id="baseline">—</dd></div>
+        <div data-paired><dt data-en="Accuracy difference">准确率差值</dt><dd id="delta">—</dd></div>
+        <div data-paired><dt data-en="Mean speedup">平均加速比</dt><dd id="speed">—</dd></div>
+        <div data-paired><dt data-en="Output token reduction">输出词元降幅</dt><dd id="saving">—</dd></div>
+      </dl>
+      <p class="alert" data-en="The form runs locally. Before submitting to the public repository, remove personal data, original questions, individual answers, credentials and internal paths.">填写和校验均在本机进行。提交到公开仓库前，请移除个人信息、原题、逐题答卷、密钥和内部路径。</p>
+      <div id="errors" role="alert"></div>
+      <div class="actions">
+        <button type="submit" class="primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          <span data-en="Download JSON">下载 JSON</span>
+        </button>
+        <button type="button" id="copy" data-en="Copy JSON">复制 JSON</button>
+      </div>
+      <div id="message" role="status"></div>
+      <textarea id="manual" readonly hidden rows="5" aria-label="供手动复制的 JSON" data-en-aria-label="JSON for manual copying"></textarea>
+      <div class="guide">
+        <strong data-en="How to publish">如何发布</strong>
+        <ol>
+          <li data-en="Check the file. If the name is already in use, add the method or test conditions between the username and date.">检查下载的文件。如与已有文件重名，在文件名中间补充方法或条件。</li>
+          <li><a href="https://github.com/Posture627K/llm-distillation-results/fork" target="_blank" rel="noopener noreferrer" data-en="Fork the repository on GitHub">在 GitHub 创建 Fork</a><span data-en=" and upload the file to the results folder in your fork.">，把文件上传到自己副本的 results 目录。</span></li>
+          <li><span data-en="Open a pull request against main in the ">向</span><a href="https://github.com/Posture627K/llm-distillation-results/tree/main/results" target="_blank" rel="noopener noreferrer" data-en="original repository">原仓库</a><span data-en=". The site updates after a maintainer reviews and merges your changes.">的 main 分支发起 Pull Request。维护者审核合并后，网站会更新。</span></li>
+        </ol>
+      </div>
+    </aside>
+  </form>
+</main>
+<script>{{validation}}</script>
+<script>
+'use strict';
+(()=>{
+  const el=id=>document.getElementById(id);
+  const form=el('entry');
+  const fields=['author','date','cat','study','name','model','panel','scope','status','description','hardware','scoring','timing','limit','note'];
+  const storageKey='experiment-language';
+  const url=new URL(location.href);
+  let lang=url.searchParams.get('lang');
+  if(!['en','zh'].includes(lang)){
+    try{lang=localStorage.getItem(storageKey)}catch{}
+    if(lang!=='en')lang='zh';
+  }
+  const t=(zh,en)=>lang==='en'?en:zh;
+
+  // Keep the stored schema stable across locales. Only the visible option text changes.
+  const categoryNames={
+    '基线与选型':'Baselines and model selection','短答与协同':'Short answers and collaboration',
+    '医学自蒸馏':'Medical self-distillation','跨领域评测':'Cross-domain evaluation',
+    '金融短答':'Financial short answers','单教师蒸馏':'Single-teacher distillation',
+    '软标签与纠错':'Soft labels and error correction','双教师蒸馏':'Dual-teacher distillation',
+    '高阶优化':'Higher-order optimization','剪枝与恢复':'Pruning and recovery','框架与校验':'Framework and validation'
+  };
+  const datasetNames={
+    '全量测试':'CMB-Exam · Official test set','MedQA':'MedQA · Simplified Chinese',
+    '跨领域':'Qwen 3B · Cross-domain evaluation','Fin-R1':'Fin-R1 · Financial short answers',
+    '官方验证':'CMB-Exam · Official validation set','留出评测':'CMB-Exam · Internal held-out set',
+    '小样本':'Small samples and development sets','分析与自测':'Analysis, progress and self-tests','其他题集':'Other dataset'
+  };
+  function option(id,value,label,en){
+    const item=new Option(label,value);
+    item.dataset.en=en||label;
+    el(id).add(item);
+  }
+  for(const name of categories)option('cat',name,name,categoryNames[name]);
+  for(const [name,label] of Object.entries(panels))option('panel',name,label,datasetNames[name]);
+
+  const metrics=[
+    ['n','总题数','题','Questions','count'],['correct','答对数','题','Correct','count'],
+    ['mean','平均用时','秒/题','Mean time','s/question'],['p95','P95 用时','秒','P95 time','s'],
+    ['tokens','平均输出','词元/题','Mean output','tokens / question'],
+    ['truncated','截断数','题','Truncated','count'],['invalid','无效数','题','Invalid','count']
+  ];
+  for(const [key,label,unit,enLabel,enUnit] of metrics){
+    const row=el('metrics').insertRow();
+    if(key==='mean'||key==='p95')row.dataset.timed='';
+    const head=document.createElement('th');
+    head.scope='row';
+    const name=document.createElement('span');
+    name.textContent=label;
+    name.dataset.en=enLabel;
+    const hint=document.createElement('small');
+    hint.textContent=unit;
+    hint.dataset.en=enUnit;
+    head.append(name,' ',hint);
+    row.append(head);
+    for(const side of ['value','base']){
+      const cell=row.insertCell();
+      if(side==='base')cell.dataset.paired='';
+      const input=document.createElement('input');
+      const count=unit==='题';
+      input.type='number';
+      input.inputMode=count?'numeric':'decimal';
+      input.min=key==='n'?'1':'0';
+      input.step=count?'1':'any';
+      input.required=['n','correct','mean'].includes(key);
+      input.placeholder=input.required?'必填':'选填';
+      input.id=side+'.'+key;
+      input.setAttribute('aria-label',(side==='value'?'本方案':'对照')+label+'，'+unit);
+      input.dataset.enPlaceholder=input.required?'Required':'Optional';
+      input.dataset.enAriaLabel=(side==='value'?'This run, ':'Baseline, ')+enLabel+', '+enUnit;
+      cell.append(input);
+    }
+  }
+
+  function isPaired(){return el('pairedMode').checked}
+  function timed(){return el('timing').value!=='未计时'}
+  function showFields(){
+    for(const node of form.querySelectorAll('[data-paired]'))node.hidden=!isPaired();
+    for(const row of el('metrics').querySelectorAll('[data-timed]'))row.hidden=!timed();
+    for(const input of form.querySelectorAll('input'))input.disabled=!!input.closest('[hidden]');
+  }
+  function readMetrics(side){
+    return Object.fromEntries(metrics.map(([key])=>{
+      const input=el(side+'.'+key);
+      return [key,input.disabled||input.value===''?null:input.valueAsNumber];
+    }));
+  }
+  function read(){
+    const record=Object.fromEntries(fields.map(id=>[id,el(id).value.trim()]));
+    record.ref=isPaired()?el('ref').value.trim():'';
+    record.paired=isPaired();
+    record.value=readMetrics('value');
+    record.base=isPaired()?readMetrics('base'):null;
+    return record;
+  }
+  function display(key,value,suffix,plus=false){
+    const shown=value==null||!Number.isFinite(value)?null:Number(value.toFixed(2));
+    el(key).textContent=shown==null?'—':(plus&&shown>0?'+':'')+shown.toFixed(2)+suffix;
+  }
+  function preview({value:v,base:b}){
+    const rate=m=>m&&Number.isInteger(m.n)&&m.n>0&&Number.isInteger(m.correct)&&m.correct>=0&&m.correct<=m.n?100*m.correct/m.n:null;
+    const a=rate(v),r=rate(b);
+    const comparable=a!=null&&r!=null&&v.n===b.n;
+    display('accuracy',a,'%');
+    display('baseline',r,'%');
+    display('delta',comparable?a-r:null,t(' 个百分点',' pp'),true);
+    display('speed',comparable&&v.mean>0&&b.mean>0?b.mean/v.mean:null,'×');
+    display('saving',comparable&&v.tokens!=null&&v.tokens>=0&&b.tokens>0?100*(1-v.tokens/b.tokens):null,'%');
+  }
+
+  // Cache only UI text. Never translate or recreate user input controls.
+  const bindings=[];
+  for(const [attr,property] of [['data-en','textContent'],['data-en-placeholder','placeholder'],['data-en-aria-label','aria-label']]){
+    for(const node of document.querySelectorAll('['+attr+']')){
+      const zh=property==='aria-label'?node.getAttribute(property):node[property];
+      const en=node.getAttribute(attr);
+      bindings.push(()=>{
+        if(property==='aria-label')node.setAttribute(property,t(zh,en));
+        else node[property]=t(zh,en);
+      });
+    }
+  }
+  let attempted=false;
+  function localize(){
+    document.documentElement.lang=t('zh-CN','en');
+    for(const render of bindings)render();
+    const button=el('language');
+    button.setAttribute('aria-label',t('Switch to English','切换到中文'));
+    button.lang=t('en','zh-CN');
+    el('languageName').lang=button.lang;
+    el('languageName').textContent=t('English','中文');
+    for(const link of document.querySelectorAll('nav a')){
+      const home=location.protocol==='file:'?'./index.html':'./';
+      link.href=home+'?lang='+lang;
+    }
+    el('submissionGuide').href='https://github.com/Posture627K/llm-distillation-results/blob/main/'+t('CONTRIBUTING.md','CONTRIBUTING.en.md');
+    const record=read();
+    preview(record);
+    if(attempted)check(record);
+    for(const [id,text] of notices)el(id).textContent=text();
+    try{localStorage.setItem(storageKey,lang)}catch{}
+  }
+  el('language').onclick=()=>{
+    lang=t('en','zh');
+    url.searchParams.set('lang',lang);
+    // Some browsers restrict history and storage on local files.
+    try{history.replaceState(history.state,'',url)}catch{}
+    localize();
+  };
+  function check(record){
+    const issues=validate(record,lang);
+    if(record.paired&&!el('paired').checked)issues.paired=t('请先核对两组条件。不能配对时请选择单组评测。','Verify the paired conditions or select Single run.');
+    for(const input of form.querySelectorAll('input[type=number]:enabled')){
+      if(input.validity.badInput)issues[input.id]=t('请填入有效数字。','Enter a valid number.');
+    }
+    for(const input of form.querySelectorAll('[aria-invalid]')){
+      el(input.id+'-error').remove();
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    }
+    const other=[];
+    for(const [key,message] of Object.entries(issues)){
+      const input=el(key);
+      if(!input||!input.matches('input,select,textarea')||input.disabled){
+        other.push(message);
+        continue;
+      }
+      const hint=document.createElement('span');
+      hint.id=input.id+'-error';
+      hint.className='error';
+      hint.textContent=message;
+      input.setAttribute('aria-invalid','true');
+      input.setAttribute('aria-describedby',hint.id);
+      if(input.type==='checkbox')input.parentElement.after(hint);
+      else input.after(hint);
+    }
+    const count=Object.keys(issues).length;
+    el('errors').textContent=count?t('请检查 '+count+' 处填写问题。','Check '+count+(count===1?' field. ':' fields. '))+other.join(' '):'';
+    return count===0;
+  }
+  function refresh(){
+    showFields();
+    const record=read();
+    preview(record);
+    if(attempted)check(record);
+    notices.delete('message');
+    el('message').textContent='';
+    el('manual').hidden=true;
+    el('manual').value='';
+  }
+  const notices=new Map();
+  function notify(id,text,fail=false){
+    notices.set(id,text);
+    el(id).classList.toggle('fail',fail);
+    el(id).textContent=text();
+    el(id).hidden=false;
+  }
+  async function exportResult(copy){
+    attempted=true;
+    showFields();
+    const record=read();
+    if(!check(record)){
+      form.querySelector('[aria-invalid]')?.focus();
+      return;
+    }
+    const content=JSON.stringify(record,null,2)+'\n';
+    const name=filename(record);
+    el('manual').hidden=true;
+    if(copy){
+      try{
+        await navigator.clipboard.writeText(content);
+        notify('message',()=>t('已复制。请保存为 ','Copied. Save as ')+name);
+      }catch{
+        el('manual').value=content;
+        el('manual').hidden=false;
+        el('manual').select();
+        notify('message',()=>t('请手动复制下方内容，保存为 ','Copy the JSON below and save it as ')+name,true);
+      }
+      return;
+    }
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([content],{type:'application/json;charset=utf-8'}));
+    link.download=name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+    notify('message',()=>t('已生成 '+name+'，请按下方步骤提交。','Created '+name+'. Follow the steps below to submit it.'));
+  }
+  // Validate before replacing a draft and ask the author to reconfirm paired conditions.
+  let dirty=false;
+  el('importButton').onclick=()=>el('importFile').click();
+  el('importFile').onchange=async event=>{
+    const file=event.target.files[0];
+    event.target.value='';
+    if(!file)return;
+    const fail=reason=>notify('importStatus',()=>t('未导入。','Import failed. ')+reason(),true);
+    if(file.size>65536)return fail(()=>t('文件超过 64 KiB，请选择单条结果 JSON。','Choose a single JSON record of 64 KiB or less.'));
+    let text;
+    try{
+      text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    }catch{
+      return fail(()=>t('请提供可读取的 UTF-8 文件。','Choose a readable UTF-8 file.'));
+    }
+    try{
+      const record=parseJSON(text,lang);
+      const sample=record?.author==='replace-with-your-id' && record?.note==='演示数据，请替换全部内容后提交。';
+      function importErrors(){
+        const issues=validate(record,lang);
+        if(sample){delete issues.author;delete issues.note}
+        return Object.entries(issues).map(([k,v])=>k+' — '+v).join(' ');
+      }
+      if(importErrors())return fail(importErrors);
+      if(dirty&&!confirm(t('导入文件会替换正在编辑的内容。继续导入吗？','Replace your current draft with the imported file?')))return;
+      for(const id of [...fields,'ref'])el(id).value=record[id];
+      el(record.paired?'pairedMode':'singleMode').checked=true;
+      el('paired').checked=false;
+      for(const side of ['value','base'])for(const [key] of metrics)
+        el(side+'.'+key).value=record[side]?.[key]??'';
+      dirty=true;
+      attempted=true;
+      refresh();
+      notify('importStatus',()=>sample?
+        t('已载入示例。所有数值均为虚构，请逐项替换后再导出。','Example loaded. All values are fictional. Replace them before exporting.'):
+        t('已在本机导入 '+file.name+'。请核实署名、评测范围及各项数据。','Imported '+file.name+' locally. Check the author, evaluation scope and measurements.'),sample);
+    }catch(error){
+      fail(()=>{
+        if(error instanceof SyntaxError)return t('请检查文件的 JSON 语法。','Check the JSON syntax.');
+        if(error.duplicateField)return t('字段重复：','Duplicate field — ')+error.duplicateField;
+        return t('请选择符合模板的结果文件。','Choose a result file that follows the template.');
+      });
+    }
+  };
+  form.addEventListener('input',()=>{dirty=true;refresh()});
+  form.addEventListener('submit',event=>{event.preventDefault();exportResult(false)});
+  el('copy').onclick=()=>exportResult(true);
+  showFields();
+  localize();
+})();
+</script>
+</body>
+</html>

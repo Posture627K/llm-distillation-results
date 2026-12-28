@@ -24,14 +24,14 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - name: 核对历史数据并测试两种提交格式
-        run: node 工具/结果测试.mjs
+        run: node scripts/test.mjs
       - name: 校验全部提交并生成可离线浏览的网页
-        run: node 工具/生成网站.mjs
+        run: node scripts/build.mjs
       - name: 保存待发布的文件
         if: github.repository == 'Posture627K/llm-distillation-results' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: 公开网页
+          path: dist
 
   deploy:
     name: 发布到 GitHub Pages

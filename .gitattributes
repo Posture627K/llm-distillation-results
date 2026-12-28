@@ -1,4 +1,4 @@
-# 统一文本换行，避免 Windows 检出时改变历史快照的校验结果。
+# Keep the archive checksum stable across platforms.
 *.json text eol=lf
 *.mjs text eol=lf
 *.html text eol=lf

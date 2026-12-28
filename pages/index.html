@@ -632,7 +632,7 @@ main{padding-top:24px}
   .plot-row>span{overflow-wrap:anywhere}
 }
 
-/* 目录与子目录 */
+/* Categories and subcategories */
 #categories{padding:12px 12px 8px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1 1 auto}
 #categories>.nav-item{padding:0 10px;min-height:38px}
 #categories .nav-label{display:flex;align-items:center;justify-content:space-between;margin:19px 10px 8px;letter-spacing:0}
@@ -682,7 +682,7 @@ main{padding-top:24px}
   #categories{flex:none;overflow:visible}
   .side-bottom .device{display:none}
 }
-/* 指标与对应数据 */
+/* Metrics and underlying values */
 #rangeCount,#valueCount{display:inline-grid;place-items:center;color:white;background:var(--blue);font-size:11px;font-weight:550;border-radius:5px;min-width:17px;height:17px}
 #toggleValues{display:inline-flex;align-items:center;gap:4px;min-height:27px;color:#3f568a;font-weight:550}
 #toggleValues .i{width:14px;height:14px}
@@ -760,7 +760,7 @@ main{padding-top:24px}
   #detail .board-methods b{display:block}
 }
 
-/* 指标浮窗 */
+/* Metric tooltips */
 button.metric-caption{cursor:help;text-align:left;line-height:1.4;border-radius:4px}
 #tableArea th[data-hint]{cursor:help}
 #tableArea th[data-hint]:focus-visible{outline:2px solid #829bff;outline-offset:-3px}
@@ -785,6 +785,68 @@ button.metric-caption{cursor:help;text-align:left;line-height:1.4;border-radius:
 .metric-hint .hint-formula{font-size:12px;border-top:1px solid #e3e9f3;margin-top:9px;padding-top:8px;line-height:1.6;color:#253f70;font-weight:550}
 @media(max-height:245px){.metric-hint{overflow:auto}}
 @media print{.metric-hint{display:none!important}}
+
+/* Allow translated labels to wrap without changing the metric columns. */
+#language{min-height:36px;gap:6px;padding-inline:11px;color:var(--blue-dark);font-weight:550}
+#language svg{width:16px;height:16px}
+html:lang(en) .brand{padding-inline:14px;font-size:17px}
+html:lang(en) .nav-item,html:lang(en) .folder-name,html:lang(en) .side-bottom button{line-height:1.25;font-size:13px}
+html:lang(en) .nav-item{padding-block:6px}
+html:lang(en) .tabs{gap:clamp(10px,1.05vw,20px)}
+html:lang(en) .tabs button{font-size:12px;gap:4px}
+html:lang(en) .experiments th{white-space:normal;line-height:1.2}
+html:lang(en) .experiments th button{max-width:100%;line-height:1.2}
+html:lang(en) .metric-caption{font-size:12px;gap:3px}
+html:lang(en) .plot-row span:first-child{overflow-wrap:anywhere}
+html:lang(en) .mini td,html:lang(en) .mini th{overflow-wrap:anywhere}
+html:lang(en) .folder-name .count{padding-left:3px}
+html:lang(en) #filterBox .check{line-height:1.4}
+html:lang(en) .top{gap:14px}
+html:lang(en) #summary i{margin-inline:7px}
+@media(max-width:1260px){
+  .crumb span:first-child,.crumb [data-svg],.rule{display:none}
+  html:lang(en) .experiments th button{font-size:11.5px}
+  html:lang(en) .brand{font-size:15px;gap:7px}
+}
+@media(max-width:900px){
+  .top .crumb,.top .zone{display:none}
+  .top{gap:9px}
+  html:lang(en) .page-title{flex-wrap:wrap;gap:10px}
+}
+@media(max-width:719px){
+  .top .snapshot,.top #submitResults [data-svg]{display:none}
+  .top #language{margin-left:auto;min-height:32px;padding-inline:9px}
+  .top #submitResults{margin-left:0}
+  #summary:after{content:'数据截至 ' attr(data-stamp) '（北京时间）';display:block;font-size:11px;margin-top:3px}
+  html:lang(en) #summary:after{content:'Updated ' attr(data-stamp) ' (Beijing time)'}
+  html:lang(en) .tabs{gap:0 4px}
+  html:lang(en) .tabs button{white-space:normal;line-height:1.2;font-size:11px}
+  html:lang(en) .tabs small{flex-shrink:0}
+  html:lang(en) .item td[data-label]:before{white-space:normal}
+  html:lang(en) .metric-bar{gap:8px;flex-wrap:wrap}
+  html:lang(en) .metric-caption{font-size:11px;line-height:1.25;flex-wrap:wrap}
+  html:lang(en) .metric-caption span{font-size:10px}
+  html:lang(en) #scoring{flex-wrap:wrap}
+  html:lang(en) .plot-row{font-size:11px;line-height:1.3;gap:4px}
+  html:lang(en) .plot-row span{min-width:0;overflow-wrap:anywhere}
+  html:lang(en) .choices{flex-wrap:wrap}
+  html:lang(en) .choices label{max-width:100%;min-width:0}
+  html:lang(en) .choices select{min-width:0;max-width:100%}
+}
+@media(max-width:530px){
+  .top,html:lang(en) .top{gap:7px}
+  .top .button,.top #language{font-size:12px;padding-inline:8px}
+  .top .crumb,.top #language svg{display:none}
+  html:lang(en) #summary{font-size:11px}
+  html:lang(en) .experiments .item{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html:lang(en) .metric-bar .metric-title{font-size:11px}
+  html:lang(en) .plot-row{font-size:10px}
+}
+@media(max-width:370px){
+  .top #export [data-svg]{display:none}
+  .top .button,.top #language{padding-inline:6px;font-size:11px}
+}
+@media print{html:lang(en) #summary:after{content:' Updated ' attr(data-stamp) ' (Beijing time)'}}
 
 </style>
 </head>
@@ -814,7 +876,11 @@ button.metric-caption{cursor:help;text-align:left;line-height:1.4;border-radius:
     <span class="rule"></span>
     <div class="crumb"><span>模型应用优化</span><span data-svg="right"></span><b>实验档案</b></div>
     <span class="snapshot"><span data-svg="clock"></span>数据截至 <time id="stamp"></time><span class="zone">北京时间</span></span>
-    <a class="button" id="submitResults" href="https://posture627k.github.io/llm-distillation-results/提交结果.html" target="_blank" rel="noopener noreferrer"><span data-svg="plus"></span>提交结果</a>
+    <button type="button" id="language" class="button" aria-label="Switch to English">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></svg>
+      <span id="languageName" lang="en">English</span>
+    </button>
+    <a class="button" id="submitResults" href="https://posture627k.github.io/llm-distillation-results/submit.html" target="_blank" rel="noopener noreferrer"><span data-svg="plus"></span>提交结果</a>
     <button type="button" id="export" class="button primary"><span data-svg="download"></span>导出 CSV</button>
   </header>
   <main>
@@ -887,7 +953,7 @@ button.metric-caption{cursor:help;text-align:left;line-height:1.4;border-radius:
       <div id="empty" hidden><span data-svg="search"></span><h2>没有符合条件的记录</h2><button type="button" class="button" id="clear">清空筛选，显示全部</button></div>
     </section>
     <div class="foot"><span>结果用于模型研究与系统验证。医学选择题成绩不代表临床有效性。</span><button type="button" id="toTop" class="link">返回顶部 ↑</button></div>
-    <noscript>请启用浏览器 JavaScript 以查看实验表。页面无需联网。</noscript>
+    <noscript>请启用浏览器 JavaScript 以查看实验表。页面无需联网。 Enable JavaScript to view the offline experiment table.</noscript>
   </main>
 </div>
 <button type="button" id="floatTop" class="icon-btn" data-svg="up" aria-label="回到顶部" hidden></button>
@@ -898,10 +964,80 @@ button.metric-caption{cursor:help;text-align:left;line-height:1.4;border-radius:
 <div role="status" id="toast" hidden></div>
 <script id="archive" type="application/json">{{archive}}</script>
 <script id="methodNotes" type="application/json">{{methodNotes}}</script>
+<script id="translations" type="application/json">{{translations}}</script>
 <script>'use strict';
 const data = JSON.parse(document.querySelector('#archive').textContent);
 const $ = id => document.getElementById(id);
 const query = $('query'), table = document.querySelector('.experiments'), dialog = $('dialog');
+const dictionary=JSON.parse($('translations').textContent);
+const storageKey='experiment-language';
+const url=new URL(location.href);
+let lang=url.searchParams.get('lang');
+if(!['zh','en'].includes(lang)){
+  try{lang=localStorage.getItem(storageKey)}catch{}
+  if(lang!=='en')lang='zh';
+}
+const en=()=>lang==='en';
+const choose=(zh,english)=>en()?english:zh;
+const english=text=>typeof text==='string'&&Object.hasOwn(dictionary,text)?dictionary[text]:text;
+const t=text=>en()?english(text):text;
+const counted=(n,zh,one,many=one+'s')=>en()?fmt(n)+' '+(n===1?one:many):fmt(n)+' '+zh;
+const questions=n=>counted(n,'题','question');
+const recordCount=n=>counted(n,'条','record');
+
+// Bind labels only. Keep IDs, select values and filter state in their original form.
+function collectLabels(root){
+  const bindings=[];
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let node;
+  while((node=walker.nextNode())){
+    if(['STYLE','SCRIPT','NOSCRIPT'].includes(node.parentElement.tagName))continue;
+    const source=node.data, key=source.trim();
+    if(Object.hasOwn(dictionary,key)){
+      const target=node;
+      bindings.push(()=>{target.data=source.replace(key,()=>t(key))});
+    }
+  }
+  for(const el of root.querySelectorAll('[aria-label],[title],[placeholder],[data-field]')){
+    for(const attr of ['aria-label','title','placeholder','data-field']){
+      const key=el.getAttribute(attr);
+      if(key && Object.hasOwn(dictionary,key))bindings.push(()=>el.setAttribute(attr,t(key)));
+    }
+  }
+  return ()=>bindings.forEach(update=>update());
+}
+function localize(root){if(en())collectLabels(root)()}
+
+function setLanguage(){
+  document.documentElement.lang=choose('zh-CN','en');
+  document.title=t('实验总览 · 知识蒸馏与模型优化');
+  $('languageName').textContent=choose('English','中文');
+  $('language').lang=$('languageName').lang=choose('en','zh-CN');
+  $('language').setAttribute('aria-label',choose('Switch to English','切换到中文'));
+  const home=location.protocol==='file:'?'https://posture627k.github.io/llm-distillation-results/':'./';
+  $('submitResults').href=home+'submit.html?lang='+lang;
+  try{localStorage.setItem(storageKey,lang)}catch{}
+  updateLabels();
+  for(const b of document.querySelectorAll('[data-expand]')){
+    setFolder(b,b.getAttribute('aria-expanded')==='true');
+    const parent=b.nextElementSibling;
+    const total=parent.querySelector('.count').textContent;
+    parent.title=choose('查看本类全部 '+total+' 条记录','View all '+total+' records');
+  }
+  for(const m of limits){
+    m.unit=t(m.unitZh);
+    for(let i=0;i<2;i++){
+      const label=t(titles[m.key])+(i?choose('上限',' maximum'):choose('下限',' minimum'));
+      m.text[i].title=label+choose('，留空不限',' · blank for no limit');
+      m.text[i].setAttribute('aria-label',label+' ('+m.unit+')');
+      m.sliders[i].setAttribute('aria-label',label+choose('滑条',' slider'));
+    }
+  }
+  setOrders();
+  $('toast').hidden=true;
+  draw();
+}
+
 const panelNames = Object.keys(data.panels).filter(name=>data.items.some(r=>r.panel===name));
 const colors = {
  '基线与选型':['#4979d9','#edf4ff','chart'],'短答与协同':['#7156cb','#f1eeff','messages'],
@@ -944,14 +1080,14 @@ const flat = text => text.normalize('NFKC').toLowerCase().replace(/[\s·_—–-
 const fmt = n => Number(n).toLocaleString('en-US');
 const fixed = (n,d=2) => Number(n).toFixed(d);
 const pct = (n,signed=false) => n==null ? '—' : (n<0?'−':signed&&n>0?'+':'')+rounded(n*100)+'%';
-const sec = n => n==null?'—':fixed(n,3)+' 秒';
-const hits = v => v?.correct==null?'待汇总':fmt(v.correct)+' / '+fmt(v.n);
-const rate = v => v?.correct==null?'待汇总':pct(v.correct/v.n);
+const sec = n => n==null?'—':fixed(n,3)+choose(' 秒',' s');
+const hits = v => v?.correct==null?t('待汇总'):fmt(v.correct)+' / '+fmt(v.n);
+const rate = v => v?.correct==null?t('待汇总'):pct(v.correct/v.n);
 const speedText = n => n==null?'—':fixed(n)+'×';
 const theme = cat => colors[cat] || ['#405be0','#eef2ff','grid'];
 const css = cat => `--tone:${theme(cat)[0]};--tint:${theme(cat)[1]}`;
-const tile = cat => `<span class="tile" title="${esc(cat)}" style="${css(cat)}">${icon(theme(cat)[2])}</span>`;
-const statusTag = status => status==='已完成'?'':`<span class="state ${['已中断'].includes(status)?'error':['阶段结果','待汇总','已暂停'].includes(status)?'warn':''}">${esc(status)}</span>`;
+const tile = cat => `<span class="tile" title="${esc(t(cat))}" style="${css(cat)}">${icon(theme(cat)[2])}</span>`;
+const statusTag = status => status==='已完成'?'':`<span class="state ${['已中断'].includes(status)?'error':['阶段结果','待汇总','已暂停'].includes(status)?'warn':''}">${esc(t(status))}</span>`;
 const dateKey = r => /^\d{4}-/.test(r.date)?r.date:'';
 const unique = (xs,f) => new Set(xs.map(f)).size;
 
@@ -962,7 +1098,7 @@ const gain=n=>signed(n)+fmt(Math.abs(n));
 const tone=n=>n>0?'pos':n<0?'neg':'';
 const throughput=v=>v?.mean>0?1/v.mean:null;
 const tokenText=n=>n==null?'—':fixed(n);
-const throughputText=n=>n==null?'—':fixed(n,3)+' 题/秒';
+const throughputText=n=>n==null?'—':fixed(n,3)+choose(' 题/秒',' q/s');
 const measure=(v,b)=>{
   if(!v||!b||v.n!==b.n)return {
     rate:v?.correct==null?null:v.correct/v.n,throughput:throughput(v),tokens:v?.tokens??null,
@@ -1002,7 +1138,7 @@ function createNavigation(){
 function setFolder(btn,open){
   $(btn.getAttribute('aria-controls')).hidden=!open;
   btn.setAttribute('aria-expanded',String(open));
-  btn.setAttribute('aria-label',(open?'收起':'展开')+branches[Number(btn.dataset.expand)].name);
+  btn.setAttribute('aria-label',t(open?'收起':'展开')+choose('',' ')+t(branches[Number(btn.dataset.expand)].name));
 }
 function updateNavigation(){
   const nav=$('categories');
@@ -1016,7 +1152,7 @@ function updateNavigation(){
     btn.closest('.folder').classList.toggle('within',parentOf[current.category]===folder);
   });
   const expanded=!!nav.querySelector('[data-expand][aria-expanded="true"]');
-  $('foldBranches').textContent=expanded?'全部收起':'全部展开';
+  $('foldBranches').textContent=t(expanded?'全部收起':'全部展开');
 }
 function selectNavigation(e){
   const nav=$('categories');
@@ -1047,7 +1183,9 @@ const raw=data.items.map((r,id)=>{
     /千问|Qwen/.test(terms)?'千问 Qwen':'',/千问\s*3B|Qwen2.5-3B/.test(terms)?'千问3B Qwen3B Qwen2.5-3B-Instruct':'',
     r.scope.includes('CMB')?'CMB-Exam 医学选择题':'',r.panel==='MedQA'?'MedQA 简体中文 医学单选':'',
     /标答引导|标准答案引导/.test(terms)?'标答引导 标准答案引导':'',r.value?.n?fmt(r.value.n):''];
-  return {...r,id,folder:parentOf[r.cat],description:methods[id],search:flat([terms,...aliases].join(' '))};
+  const translated=[r.name,r.study,r.cat,parentOf[r.cat],r.panel,r.scope,r.model,r.method,r.limit,
+    r.ref,r.alt,r.status,r.note,methods[id],...r.extra.flat(),...(r.parts||[]).map(p=>p.name)].map(english);
+  return {...r,id,folder:parentOf[r.cat],description:methods[id],search:flat([terms,...aliases,...translated].join(' '))};
 });
 const tokenise=t=>t.trim().split(/\s+/).filter(Boolean).map(w=>w.startsWith('@')?w.toLowerCase():flat(w));
 const authors=[...new Map(raw.map(r=>[r.author.toLowerCase(),r.author])).values()].sort((a,b)=>a.localeCompare(b,'en'));
@@ -1080,18 +1218,15 @@ const limits=[
   {key:'tokens',unit:'tokens/题',min:0,max:1024,secondary:true}
 ];
 function configureInputs(m){
-  const {key,unit,min,max,text,sliders,places=2}=m;
+  const {min,max,text,sliders,places=2}=m;
+  m.unitZh=m.unit;
   const step=10**(-places);
   for(let i=0;i<2;i++){
-    const label=titles[key]+(i?'上限':'下限');
     text[i].value='';
     text[i].step=step;
     text[i].placeholder=i?max:min;
-    text[i].title=label+'，留空不限';
-    text[i].setAttribute('aria-label',label+'（'+unit+'）');
     const slider=sliders[i];
     slider.min=min;slider.max=max;slider.step=step;slider.value=i?max:min;
-    slider.setAttribute('aria-label',label+'滑条');
   }
 }
 function clearRanges(){
@@ -1116,9 +1251,9 @@ function metricTest(){
     m.container.classList.toggle('invalid',invalid);
     m.container.classList.toggle('in-use',lo!=null||hi!=null);
     if(lo==null&&hi==null)continue;
-    const label=titles[key]+' '+(invalid?'范围有误':lo==null?'≤ '+hi+unit:hi==null?'≥ '+lo+unit:lo+unit+' 至 '+hi+unit);
+    const label=t(titles[key])+' '+(invalid?choose('范围有误','invalid range'):lo==null?'≤ '+hi+unit:hi==null?'≥ '+lo+unit:lo+unit+choose(' 至 ',' to ')+hi+unit);
     tags.push('<span>'+esc(label)+'</span>');
-    if(m.secondary)values.push(`<button type="button" data-unset="${key}" aria-label="移除${esc(label)}">${esc(label)} ${icon('close')}</button>`);
+    if(m.secondary)values.push(`<button type="button" data-unset="${key}" aria-label="${choose('移除','Remove ')}${esc(label)}">${esc(label)} ${icon('close')}</button>`);
     filters.push({key,lo,hi,unit,places});
   }
   $('rangeTags').innerHTML=tags.join('');
@@ -1221,7 +1356,7 @@ function createRanges(){
 function setOrders(){
   $('mobileOrder').replaceChildren();
   for(const [k,label] of Object.entries(titles)){
-    for(const n of [1,-1])$('mobileOrder').add(new Option(label+(n===1?' ↑':' ↓'),k+','+n));
+    for(const n of [1,-1])$('mobileOrder').add(new Option(t(label)+(n===1?' ↑':' ↓'),k+','+n));
   }
 }
 function createMenu(){
@@ -1233,7 +1368,6 @@ function createMenu(){
   $('stamp').dateTime=data.updated.replace(' ','T')+'+08:00';
   for(const author of authors)$('author').add(new Option('@'+author,author));
   for(const status of new Set(raw.map(r=>r.status)))$('status').add(new Option(status,status));
-  setOrders();
   createNavigation();
   $('tabs').innerHTML=['',...panelNames].map(name=>`<button type="button" data-panel="${esc(name)}">${esc(panelTabs[name]||name||'全部')}<small></small></button>`).join('')+
     `<button type="button" class="mini-help" id="help" aria-label="指标说明" title="指标说明">${icon('info')}</button>`;
@@ -1258,7 +1392,7 @@ function byReference(item){
 }
 function compare(a,b){
   const {order,direction}=current;
-  if(order==='name')return direction*a.name.localeCompare(b.name,'zh-CN');
+  if(order==='name')return direction*t(a.name).localeCompare(t(b.name),en()?'en':'zh-CN');
   if(order){
     if(a[order]==null||b[order]==null)return Number(a[order]==null)-Number(b[order]==null);
     return direction*(a[order]-b[order]);
@@ -1277,51 +1411,51 @@ function filterChips(){
   $('filterCount').textContent=chosen.length;
   if(current.study)chosen.push(['study',current.study]);
   if(current.board)chosen.push(['board',boardLabels[current.board]]);
-  if(current.order!==defaults.order||current.direction!==defaults.direction)chosen.push(['order',titles[current.order]+' '+(current.direction===1?'↑':'↓')]);
-  $('selected').innerHTML=chosen.map(([k,t])=>`<button type="button" data-drop="${k}" aria-label="移除筛选 ${esc(t)}">${esc(t)} ${icon('close')}</button>`).join('')+
-    '<button type="button" class="link" data-drop="all">清除全部</button>';
+  if(current.order!==defaults.order||current.direction!==defaults.direction)chosen.push(['order',t(titles[current.order])+' '+(current.direction===1?'↑':'↓')]);
+  $('selected').innerHTML=chosen.map(([k,label])=>`<button type="button" data-drop="${k}" aria-label="${choose('移除筛选','Remove filter')} ${esc(t(label))}">${esc(t(label))} ${icon('close')}</button>`).join('')+
+    '<button type="button" class="link" data-drop="all">'+t('清除全部')+'</button>';
   $('selected').hidden=!chosen.length;
 }
 function drawRow(r,same){
   const v=r.value;
   const date=dateKey(r)?r.date.slice(5).replace('-','/'):r.date;
   const scope=r.source?r.scope:({全量测试:'CMB 全量',官方验证:'CMB 验证',留出评测:'CMB 留出',跨领域:r.scope,'Fin-R1':r.scope})[r.panel]||r.panel;
-  const description=v&&!same?[checked('byGroup')?'':scope,r.base?'对照 '+r.ref:'单组评测',r.timing]:[r.cat,date];
+  const description=v&&!same?[checked('byGroup')?'':t(scope),r.base?choose('对照 ','vs. ')+t(r.ref):t('单组评测'),t(r.timing)]:[t(r.cat),t(date)];
   if(authors.length>1)description.unshift('@'+r.author);
   const meta=description.filter(Boolean).join(' · ');
-  const cell=(caption,top,bottom,klass='',hint='')=>`<td data-label="${caption}" title="${esc(hint)}"><span class="primary-num num ${klass}">${esc(top)}</span><span class="sub">${esc(bottom)}</span></td>`;
+  const cell=(caption,top,bottom,klass='',hint='')=>`<td data-label="${esc(t(caption))}" title="${esc(t(hint))}"><span class="primary-num num ${klass}">${esc(top)}</span><span class="sub">${esc(bottom)}</span></td>`;
   let cells='';
   if(v){
     cells=cell('准确率',rate(v),hits(v),'','答对数 / 题数')+
-      cell('准确率相对变化',pct(r.accuracy,true),r.delta==null?'—':pp(r.delta)+' 个百分点',tone(r.accuracy),!r.base?'单组评测，无同题对照':r.base.correct===0?'对照准确率为零，不能计算相对变化':'准确率差值以百分点表示')+
+      cell('准确率相对变化',pct(r.accuracy,true),r.delta==null?'—':pp(r.delta)+choose(' 个百分点',' pp'),tone(r.accuracy),!r.base?'单组评测，无同题对照':r.base.correct===0?'对照准确率为零，不能计算相对变化':'准确率差值以百分点表示')+
       cell('平均加速比',speedText(r.meanFactor),throughputText(r.throughput),'',r.timing==='未计时'?'未计时':r.timing?'只计生成阶段，每秒生成完成的题数':'平均速度为每秒完成的题数')+
       cell('P95 加速比',speedText(r.speed),sec(v.p95),'','对照 P95 用时 ÷ 本方案 P95 用时')+
       cell('平均耗时降幅',pct(r.timeDrop),sec(v.mean),r.timeDrop<0?'neg':'','每题平均用时')+
-      cell('成本降幅',pct(r.tokenDrop),r.tokens==null?'—':tokenText(r.tokens)+' tokens/题',r.tokenDrop<0?'neg':'',r.base?'按每题平均输出 Token 数计算，对照为 '+tokenText(r.base.tokens)+' tokens/题':'每题平均输出 Token 数');
+      cell('成本降幅',pct(r.tokenDrop),r.tokens==null?'—':tokenText(r.tokens)+choose(' tokens/题',' tokens/q'),r.tokenDrop<0?'neg':'',r.base?choose('按每题平均输出 Token 数计算，对照为 ','Baseline output tokens per question: ')+tokenText(r.base.tokens)+choose(' tokens/题',''):'每题平均输出 Token 数');
   }else{
-    const dataText=r.extra[0]?.join(' · ')||r.limit;
+    const dataText=r.extra[0]?.map(t).join(' · ')||t(r.limit);
     cells=`<td colspan="6" class="observed">${esc(dataText)}</td>`;
   }
   const limit=v||r.extra.length?r.limit:'';
-  return `<tr class="item" data-id="${r.id}"><td><div class="idbox">${tile(r.cat)}<div><button type="button" class="name" aria-haspopup="dialog" aria-label="查看${esc(r.name)}，${esc(r.scope)}，${esc(r.author)}">${esc(r.name)}</button><span class="sub">${esc(meta)}</span></div></div></td>
-      ${cells}<td><div class="limits"><span>${statusTag(r.status)}${esc(limit)}</span>${icon('right')}</div></td></tr>`;
+  return `<tr class="item" data-id="${r.id}"><td><div class="idbox">${tile(r.cat)}<div><button type="button" class="name" aria-haspopup="dialog" aria-label="${choose('查看','View ')}${esc([r.name,r.scope,r.author].map(t).join(choose('，',', ')))}">${esc(t(r.name))}</button><span class="sub">${esc(meta)}</span></div></div></td>
+      ${cells}<td><div class="limits"><span>${statusTag(r.status)}${esc(t(limit))}</span>${icon('right')}</div></td></tr>`;
 }
 function grouping(r){
-  if(r.source)return [r.scope,'@'+r.author,r.timing,r.base?'同题对照':'单组评测'].filter(Boolean).join(' · ');
-  if(r.board)return r.scope;
-  if(r.timing)return data.panels[r.panel]+' · 仅计生成';
-  return data.panels[r.panel];
+  if(r.source)return [r.scope,'@'+r.author,r.timing,r.base?'同题对照':'单组评测'].filter(Boolean).map(t).join(' · ');
+  if(r.board)return t(r.scope);
+  if(r.timing)return t(data.panels[r.panel])+' · '+t('仅计生成');
+  return t(data.panels[r.panel]);
 }
 function groupMarkup(label,rows){
   const item=rows[0],b=item.base;
-  // 新提交只在各自记录内计算对照。相同的题集名和题数不能证明题目及评分条件相同。
+  // Only compare a submission with its own baseline. Matching counts do not establish sample identity.
   const same=b&&!item.source&&rows.every(r=>!r.source&&r.author===item.author&&r.ref===item.ref&&r.base?.n===b.n&&r.base.correct===b.correct&&r.base.mean===b.mean&&r.base.p95===b.p95);
   const ns=new Set(rows.map(r=>r.value?.n));
-  const count=ns.size===1&&item.value?' · '+fmt(item.value.n)+' 题':'';
-  const text=same?`<em>对照　${esc(item.ref)}</em><span>${rate(b)}　·　均值 ${sec(b.mean)}　·　P95 ${sec(b.p95)}</span>`:
-    item.base?'各方案的同题对照见方案名称下方':item.value?'仅展示实测值，无同题对照':'单列过程与分析，不计为答题成绩';
+  const count=ns.size===1&&item.value?' · '+questions(item.value.n):'';
+  const text=same?`<em>${t('对照')}　${esc(t(item.ref))}</em><span>${rate(b)}　·　${choose('均值','Mean')} ${sec(b.mean)}　·　P95 ${sec(b.p95)}</span>`:
+    t(item.base?'各方案的同题对照见方案名称下方':item.value?'仅展示实测值，无同题对照':'单列过程与分析，不计为答题成绩');
   const close=collapsed.has(label);
-  return `<tbody><tr class="group"><td colspan="8"><button type="button" data-toggle="${esc(label)}" aria-expanded="${!close}">${icon('down')}<strong>${esc(label+count)}</strong><span class="n">${rows.length} 条</span><span class="context">${text}</span></button></td></tr>${close?'':rows.map(r=>drawRow(r,same)).join('')}</tbody>`;
+  return `<tbody><tr class="group"><td colspan="8"><button type="button" data-toggle="${esc(label)}" aria-expanded="${!close}">${icon('down')}<strong>${esc(label+count)}</strong><span class="n">${recordCount(rows.length)}</span><span class="context">${text}</span></button></td></tr>${close?'':rows.map(r=>drawRow(r,same)).join('')}</tbody>`;
 }
 function matchesWord(r,word){
   if(word.startsWith('@'))return r.author.toLowerCase().includes(word.slice(1));
@@ -1348,8 +1482,9 @@ function draw(){
     const active=current.order===btn.dataset.sort;
     if(active)btn.parentElement.setAttribute('aria-sort',current.direction===1?'ascending':'descending');
     btn.classList.toggle('is-sorted',active);
-    btn.setAttribute('aria-label',titles[btn.dataset.sort]+(active?(current.direction===1?'，已升序':'，已降序'):'，点击排序'));
-    btn.innerHTML=titles[btn.dataset.sort]+icon(active?(current.direction===1?'up':'down'):'sort');
+    const caption=t(titles[btn.dataset.sort]);
+    btn.setAttribute('aria-label',caption+(active?(current.direction===1?choose('，已升序',', ascending'):choose('，已降序',', descending')):choose('，点击排序',', click to sort')));
+    btn.innerHTML=caption+icon(active?(current.direction===1?'up':'down'):'sort');
   }
   $('mobileOrder').value=current.order?current.order+','+current.direction:'';
   filterChips();
@@ -1374,8 +1509,9 @@ function draw(){
   }
   table.querySelectorAll('tbody').forEach(el=>el.remove());
   table.insertAdjacentHTML('beforeend',sections.join(''));
-  $('heading').textContent=current.category||current.folder||'实验总览';
-  $('summary').innerHTML=[unique(matching,x=>x.study)+' 组实验',matching.length+' 条记录',matching.filter(x=>x.base).length+' 条同题对照'].join('<i></i>');
+  $('heading').textContent=t(current.category||current.folder||'实验总览');
+  $('summary').innerHTML=[counted(unique(matching,x=>x.study),'组实验','study','studies'),
+    counted(matching.length,'条记录','record'),counted(matching.filter(x=>x.base).length,'条同题对照','paired comparison')].join('<i></i>');
   $('empty').hidden=!!matching.length;
   $('export').disabled=!matching.length;
   $('tableArea').hidden=$('mobileSort').hidden=!matching.length;
@@ -1462,6 +1598,7 @@ function showDialog(label,title,html){
   closeMenu();filterBox(false);
   $('dialogLabel').innerHTML=label;$('dialogTitle').textContent=title;
   $('detail').innerHTML=html;
+  localize(dialog);
   if(!dialog.open)dialog.showModal();
   dialog.querySelector('.dlg-scroll').scrollTop=0;
   $('dismiss').focus({preventScroll:true});
@@ -1470,7 +1607,7 @@ function miniTable(headers,rows){
   return `<div class="mini-wrap"><table class="mini cols${headers.length}"><thead><tr>${headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')}</tr></thead>
           <tbody>${rows.map(row=>'<tr>'+row.map((val,i)=>'<td data-field="'+esc(headers[i])+'">'+esc(val)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
 }
-const experimentCredit=author=>`<span class="experiment-credit">实验人员 <a href="https://github.com/${encodeURIComponent(author)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(author)} 的 GitHub 主页">${esc(author)}</a></span>`;
+const experimentCredit=author=>`<span class="experiment-credit">实验人员 <a href="https://github.com/${encodeURIComponent(author)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(author)}${choose(' 的 GitHub 主页',' on GitHub')}">${esc(author)}</a></span>`;
 function recordInfo(r){
   if(!r.source)return '';
   const path=r.source.split('/').map(encodeURIComponent).join('/');
@@ -1481,7 +1618,7 @@ function recordInfo(r){
 function showRecord(idx){
   const r=matching[idx];if(!r)return;
   const v=r.value;
-  let html=`<p class="meta">${statusTag(r.status)}${esc(r.study)}　·　${esc(r.date)}　·　${esc(r.scope)}${v?' · '+fmt(v.n)+' 题':''}</p>`;
+  let html=`<p class="meta">${statusTag(r.status)}${esc(t(r.study))}　·　${esc(t(r.date))}　·　${esc(t(r.scope))}${v?' · '+questions(v.n):''}</p>`;
   html+='<section class="method-note"><h3>方法说明</h3><p>'+esc(r.description)+'</p></section>';
   if(v){
     const models=[r.base,v,r.other].filter(Boolean);
@@ -1491,7 +1628,7 @@ function showRecord(idx){
       [r.timing==='未计时'?'平均用时':r.timing?'平均生成用时':'平均整答用时',m=>sec(m.mean)],['P95 用时',m=>sec(m.p95)],
       ['平均速度',m=>throughputText(throughput(m))],['推理成本（tokens/题）',m=>tokenText(m.tokens)],['截断率',m=>m.truncated==null?'—':pct(m.truncated/m.n)],['无效回答数',m=>m.invalid==null?'—':fmt(m.invalid)]];
     for(const [key,label] of [['only',['MedQA','全量测试','留出评测'].includes(r.panel)?'仅选项率':'仅最终答案率'],['strict','严格短答率'],['strictHits','严格短答且答对']]){
-      if(models.some(m=>m[key]!=null))metrics.push([label,m=>m[key]==null?'—':key==='strictHits'?fmt(m[key])+' 题':pct(m[key]/m.n)]);
+      if(models.some(m=>m[key]!=null))metrics.push([label,m=>m[key]==null?'—':key==='strictHits'?questions(m[key]):pct(m[key]/m.n)]);
     }
     const refs=r.base?[[r.ref,r.base],...(r.other?[[r.alt,r.other]]:[])]:[];
     const changes=refs.map(([name,b])=>{
@@ -1499,7 +1636,7 @@ function showRecord(idx){
       return [name,pct(comp.accuracy,true),speedText(comp.meanFactor),speedText(comp.speed),pct(comp.timeDrop),pct(comp.tokenDrop)];
     });
     if(!r.base)html+='<p class="notice">单组评测未提供同题对照，仅展示本方案的实测指标。</p>';
-    else html+='<h3 class="measure-head">同题对照指标<span>本方案准确率 '+rate(v)+'</span></h3>'+miniTable(['对照组','准确率相对变化','平均加速比','P95 加速比','平均耗时降幅','成本降幅'],changes);
+    else html+='<h3 class="measure-head">同题对照指标<span>'+choose('本方案准确率 ','Accuracy ')+rate(v)+'</span></h3>'+miniTable(['对照组','准确率相对变化','平均加速比','P95 加速比','平均耗时降幅','成本降幅'],changes);
     html+='<h3>具体数据</h3>'+miniTable(heads,metrics.map(([name,f])=>[name,...models.map(f)]));
     const savings=refs.map(([name,b])=>{
       const comp=measure(v,b);
@@ -1507,30 +1644,37 @@ function showRecord(idx){
         b.tokens==null||v.tokens==null?'—':fixed(b.tokens-v.tokens).replace('-','−')];
     });
     if(r.base)html+=miniTable(['对照组','准确率差值（百分点）','每题节省时间','每题节省 Token 数'],savings);
-    html+='<p class="desc">成本按每题平均输出 Token 数计算。'+(r.timing==='未计时'?'本组未计时。':r.timing?'本组平均速度、用时和加速比仅计生成阶段。':'平均速度按单请求整答用时计算。')+'</p>';
+    const timingNote=r.timing==='未计时'?choose('本组未计时。','No timings were recorded.'):
+      r.timing?choose('本组平均速度、用时和加速比仅计生成阶段。','Throughput, latency and speedup cover generation only.'):
+      choose('平均速度按单请求整答用时计算。','Throughput uses end-to-end latency for one request at a time.');
+    html+='<p class="desc">'+choose('成本按每题平均输出 Token 数计算。','Cost is the mean number of output tokens per question. ')+timingNote+'</p>';
     if(r.base&&v.correct!=null){
       const diff=v.correct-r.base.correct;
-      html+=`<p class="notice">相对${esc(r.ref)}，${diff===0?'答对数相同':(diff>0?'多':'少')+'答对 '+fmt(Math.abs(diff))+' 题'}，准确率差值为 ${pp(r.delta)} 个百分点。${r.base.correct===0?'对照准确率为零，相对变化无定义。':''}</p>`;
+      if(en()){
+        const change=diff===0?'the same number of correct answers':fmt(Math.abs(diff))+(diff>0?' more':' fewer')+' correct answers';
+        html+=`<p class="notice">Compared with ${esc(t(r.ref))}, this run had ${change}. Accuracy difference: ${pp(r.delta)} pp.${r.base.correct===0?' Relative change is undefined for a zero baseline.':''}</p>`;
+      }else html+=`<p class="notice">相对${esc(r.ref)}，${diff===0?'答对数相同':(diff>0?'多':'少')+'答对 '+fmt(Math.abs(diff))+' 题'}，准确率差值为 ${pp(r.delta)} 个百分点。${r.base.correct===0?'对照准确率为零，相对变化无定义。':''}</p>`;
     }
     if(r.review){
       html+='<h3>评分规则对结果的影响</h3>'+miniTable(['计分规则','原版','本方案','答对数差'],[
         [mainLabel(r),rate(r.base),rate(v),gain(v.correct-r.base.correct)],
         [r.review,pct(r.base.review/v.n),pct(v.review/v.n),gain(v.review-r.base.review)]]);
-      html+=`<p class="desc">${reviewTip(r.review)}复核沿用同一批输出，不改动主评分。</p>`;
+      html+=`<p class="desc">${t(reviewTip(r.review))}${choose('复核沿用同一批输出，不改动主评分。',' The review uses the same outputs and leaves the primary score unchanged.')}</p>`;
     }
     if(r.pairs?.length){
       html+='<h3>逐题配对结果</h3>'+miniTable(['对照组','改对','改错','净增','差值的 95% 区间'],r.pairs.map(p=>[
-        p.label,fmt(p.gain),fmt(p.loss),gain(p.gain-p.loss),p.ci?pp(p.ci[0])+' 至 '+pp(p.ci[1]):'—']));
-      html+='<p class="desc">改对和改错分别统计同一题由错转对、由对转错的次数。'+(r.pairs.some(p=>p.ci)?'区间以百分点计。':'配对按主评分计算。')+'</p>';
+        p.label,fmt(p.gain),fmt(p.loss),gain(p.gain-p.loss),p.ci?pp(p.ci[0])+choose(' 至 ',' to ')+pp(p.ci[1]):'—']));
+      if(en())html+='<p class="desc">Fixed and regressed count answers changing from wrong to right and from right to wrong on the same questions. '+(r.pairs.some(p=>p.ci)?'Intervals are in percentage points.':'Pairing uses the primary scoring rule.')+'</p>';
+      else html+='<p class="desc">改对和改错分别统计同一题由错转对、由对转错的次数。'+(r.pairs.some(p=>p.ci)?'区间以百分点计。':'配对按主评分计算。')+'</p>';
     }
     if(r.parts?.length){
       html+='<h3>分题型答对数</h3>'+miniTable(['题型','题数','原版','本方案','净增','复核净增'],r.parts.map(p=>[p.name,fmt(p.value.n),fmt(p.base.correct),fmt(p.value.correct),gain(p.value.correct-p.base.correct),gain(p.value.review-p.base.review)]));
     }
   }
   html+='<h3>实验条件与限制</h3>'+recordInfo(r);
-  if(r.limit||r.note)html+='<p>'+[r.limit,r.note].filter(Boolean).map(esc).join('。')+'</p>';
+  if(r.limit||r.note)html+='<p>'+[r.limit,r.note].filter(Boolean).map(x=>esc(t(x))).join(choose('。',' '))+'</p>';
   if(r.extra.length)html+=miniTable(['其他观测项','结果'],r.extra);
-  if(r.code)html+=`<p class="meta">历史标识　${esc(r.code)}</p>`;
+  if(r.code)html+=`<p class="meta">${t('历史标识')}　${esc(t(r.code))}</p>`;
   if(r.board)html+=`<button type="button" class="button enter-board" id="related">${icon('chart')}查看同题各版本</button>`;
   html+=`<div class="dialog-nav"><span class="count">${idx+1} / ${matching.length}</span>
     <button type="button" id="prev" class="button" ${idx===0?'disabled':''}>上一条</button>
@@ -1570,6 +1714,7 @@ function showBoard(first='CMB-Exam',back=-1){
     const parts=boardRows(choice.value)[0].parts||[];
     $('partLabel').hidden=!parts.length;
     part.innerHTML='<option value="">全部题型</option>'+parts.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
+    localize(part);
     render();
   }
   function render(){
@@ -1579,7 +1724,7 @@ function showBoard(first='CMB-Exam',back=-1){
     const sample=entry(first);
     const score=v=>review?v.review:v.correct;
     const baseOf=r=>selected==null?ownBase(r):entry(r).base;
-    $('boardScope').textContent=fmt(sample.value.n)+' 道同题'+(first.status==='阶段结果'?' · 阶段结果':'');
+    $('boardScope').textContent=fmt(sample.value.n)+choose(' 道同题',' matched questions')+(first.status==='阶段结果'?' · '+t('阶段结果'):'');
     $('scoring').hidden=!first.review;
     $('scoring').innerHTML=first.review?[mainLabel(first),first.review].map((n,i)=>`<button type="button" aria-pressed="${review===!!i}" data-review="${i}">${n}</button>`).join(''):'';
     const models=[...new Set(rows.map(r=>r.model))];
@@ -1604,9 +1749,16 @@ function showBoard(first='CMB-Exam',back=-1){
     }
     let note=boardNotes[key];
     if(selected!==null){
-      note=`${sample.name}共 ${fmt(sample.value.n)} 题。按${review?first.review:mainLabel(first)}计算，${rows.map(r=>{const v=entry(r).value;const diff=score(v)-score(baseOf(r));return r.method+(diff===0?'与原版答对数相同':(diff>0?'多':'少')+'答对 '+fmt(Math.abs(diff))+' 题')}).join('，')}。`;
+      if(en()){
+        const changes=rows.map(r=>{
+          const diff=score(entry(r).value)-score(baseOf(r));
+          return t(r.method)+' '+(diff===0?'matched the baseline':('had '+fmt(Math.abs(diff))+(diff>0?' more':' fewer')+' correct answers'));
+        });
+        note=`${t(sample.name)} · ${questions(sample.value.n)}. ${t(review?first.review:mainLabel(first))} — ${changes.join(', ')}.`;
+      }else note=`${sample.name}共 ${fmt(sample.value.n)} 题。按${review?first.review:mainLabel(first)}计算，${rows.map(r=>{const v=entry(r).value;const diff=score(v)-score(baseOf(r));return r.method+(diff===0?'与原版答对数相同':(diff>0?'多':'少')+'答对 '+fmt(Math.abs(diff))+' 题')}).join('，')}。`;
     }
-    $('chart').innerHTML=chart+`<p class="desc">¹ 准确率相对各自原版的差值，单位为百分点。用时取每题平均值。² 成本为每题平均输出 Token 数。${review?reviewTip(first.review):''}</p><p class="notice">${esc(note)}</p>`;
+    $('chart').innerHTML=chart+`<p class="desc">${t('¹ 准确率相对各自原版的差值，单位为百分点。用时取每题平均值。² 成本为每题平均输出 Token 数。')}${review?t(reviewTip(first.review)):''}</p><p class="notice">${esc(note)}</p>`;
+    localize($('scoring'));localize($('chart'));
   }
   choice.onchange=resetParts;part.onchange=render;
   $('scoring').onclick=e=>{
@@ -1651,11 +1803,11 @@ function guide(){
     <h3>跨领域与金融短答</h3>
     <p>跨领域评测复用五类先导的 500 题。六类原题按实际题量合并，999 道单表改写另列。Fin-R1 保留 09:04 的阶段评分，不把之后新增的回答计入。截断和无效均计错。</p>
     <p>主表按预设规则显示。换行复核、扩展格式复核沿用原作答，分别检验提取规则和格式对判分的影响。两种结果分别导出，不作重复计数。</p>
-    <p class="notice">数据截至 ${esc(data.updated)}（北京时间）。已完成指该组已取得结果，阶段结果只覆盖已配对的样本。“—”表示指标缺失、无定义或不适用。</p>`);
+    <p class="notice">${t('数据截至')} ${esc(data.updated)}${t('（北京时间）。已完成指该组已取得结果，阶段结果只覆盖已配对的样本。“—”表示指标缺失、无定义或不适用。')}</p>`);
 }
 function studyIndex(){
   showDialog(icon('layers')+' 实验分类','实验分组',
-    `<p>按研究问题归为 ${studies.length} 组。选择一组可查看该组不同题集、方法和训练轮次的记录。</p>
+    `<p>${en()?`Browse ${studies.length} studies by research question. Choose a study to see its datasets, methods and training runs.`:`按研究问题归为 ${studies.length} 组。选择一组可查看该组不同题集、方法和训练轮次的记录。`}</p>
     <input type="search" id="studySearch" placeholder="搜索实验组、方法或模型" aria-label="搜索实验分组">
     <div id="studyList"></div>`);
   const show=()=>{
@@ -1667,8 +1819,8 @@ function studyIndex(){
       return {i,s,date,categories,matches};
     }).filter(o=>o.matches.some(r=>terms.every(t=>matchesWord(r,t)))).sort((a,b)=>b.date.localeCompare(a.date));
     $('studyList').innerHTML=groups.map(o=>`<button type="button" class="study-option" data-study="${o.i}">
-      ${tile(o.categories[0])}<span><b>${esc(o.s)}</b><small>${esc(o.categories.join(' · '))}　${esc(o.date)}</small></span>
-      <span class="count">${o.matches.length} 条</span>${icon('right')}</button>`).join('')||'<p>没有符合条件的实验组。</p>';
+      ${tile(o.categories[0])}<span><b>${esc(t(o.s))}</b><small>${esc(o.categories.map(t).join(' · '))}　${esc(o.date)}</small></span>
+      <span class="count">${recordCount(o.matches.length)}</span>${icon('right')}</button>`).join('')||'<p>'+t('没有符合条件的实验组。')+'</p>';
   };
   $('studySearch').oninput=show;
   $('studyList').onclick=e=>{const b=e.target.closest('button');if(b){dialog.close();clearAll({study:studies[Number(b.dataset.study)]})}};
@@ -1705,21 +1857,23 @@ function csvText(records){
     '实验人员（GitHub）','记录类型','运行环境','来源文件'];
   const csvPct=n=>n==null?'':(n<0?'-':'')+rounded(n*100)+'%';
   const toCsv=x=>{
-    let field=String(x??'');
-    // 对文本做表格公式防护。计算得到的负数和负百分比仍可作为数值使用。
+    let field=String(t(x)??'');
+    // Prevent spreadsheet formulas in text without converting negative metrics to text.
     if(typeof x==='string'&&/^[=+\-@]/.test(field.normalize('NFKC').trimStart())&&!/^-\d+(?:\.\d+)?%?$/.test(field))field="'"+field;
     return '"'+field.replace(/"/g,'""')+'"';
   };
   const kinds={paired:'同题对照',single:'单组评测',analysis:'分析、进度与自测'};
   const lines=records.map(r=>{
     const v=r.value,b=r.base;
-    const pairText=(r.pairs||[]).map(p=>p.label+' 改对 '+p.gain+' 改错 '+p.loss+(p.ci?' 差值的95%区间 ['+pp(p.ci[0])+', '+pp(p.ci[1])+']':'')).join(' / ');
-    const partText=(r.parts||[]).map(p=>p.name+' '+p.value.n+'题 主评分 '+p.base.correct+'→'+p.value.correct+' 复核 '+p.base.review+'→'+p.value.review).join(' / ');
+    const pairText=(r.pairs||[]).map(p=>t(p.label)+choose(' 改对 ',' fixed ')+p.gain+choose(' 改错 ',' regressed ')+p.loss+
+      (p.ci?choose(' 差值的95%区间 [',' 95% interval [')+pp(p.ci[0])+', '+pp(p.ci[1])+']':'')).join(' / ');
+    const partText=(r.parts||[]).map(p=>t(p.name)+' '+questions(p.value.n)+choose(' 主评分 ',' primary ')+p.base.correct+'→'+p.value.correct+
+      choose(' 复核 ',' review ')+p.base.review+'→'+p.value.review).join(' / ');
     return [r.name,r.folder,r.cat,r.study,r.description,r.model,r.panel,r.scope,v?.n,r.status,r.date,v?(r.timing||'整答'):'',r.ref,v?.correct,v?rate(v):'',b?.correct,b?rate(b):'',b?v.correct-b.correct:'',csvPct(r.accuracy),r.delta==null?'':fixed(r.delta*100,6),
       v?.mean,b?.mean,r.timeDrop==null?'':fixed(b.mean-v.mean,6),csvPct(r.timeDrop),v?.p95,b?.p95,r.speed==null?'':fixed(r.speed,6),
       r.throughput==null?'':fixed(r.throughput,6),throughput(b)==null?'':fixed(throughput(b),6),r.meanFactor==null?'':fixed(r.meanFactor,6),v?.tokens,b?.tokens,csvPct(r.tokenDrop),v?.truncated,v?.invalid,v?.only,v?.strict,
-      r.scoring||(r.review?mainLabel(r):''),r.review,v?.review,r.review?pct(v.review/v.n):'',b?.review,r.review?pct(b.review/b.n):'',r.review?v.review-b.review:'',pairText,partText,r.limit,r.note,r.extra.map(e=>e.join(' ')).join(' / '),r.code,data.updated,
-      r.author,kinds[recordKind(r)],r.hardware,r.source||'历史实验.json'];
+      r.scoring||(r.review?mainLabel(r):''),r.review,v?.review,r.review?pct(v.review/v.n):'',b?.review,r.review?pct(b.review/b.n):'',r.review?v.review-b.review:'',pairText,partText,r.limit,r.note,r.extra.map(e=>e.map(t).join(' ')).join(' / '),r.code,data.updated,
+      r.author,kinds[recordKind(r)],r.hardware,r.source||'archive.json'];
   });
   return '\uFEFF'+[headers,...lines].map(row=>row.map(toCsv).join(',')).join('\r\n');
 }
@@ -1729,16 +1883,17 @@ $('export').onclick=()=>{
   const file=new Blob([csvText(matching)],{type:'text/csv;charset=utf-8;'});
   const a=document.createElement('a');
   const url=URL.createObjectURL(file);
-  a.href=url;a.download='实验总览-'+(current.category||current.folder||'全部分类')+'-'+(current.board||current.panel||'全部题集')+'-'+data.updated.slice(0,10)+'.csv';
+  a.href=url;a.download=en()?'experiments-'+data.updated.slice(0,10)+'.csv':
+    '实验总览-'+(current.category||current.folder||'全部分类')+'-'+(current.board||current.panel||'全部题集')+'-'+data.updated.slice(0,10)+'.csv';
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
-  $('toast').textContent=`已导出 ${matching.length} 条记录`;$('toast').hidden=false;
+  $('toast').textContent=choose(`已导出 ${matching.length} 条记录`,'Exported '+recordCount(matching.length));$('toast').hidden=false;
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2600);
 };
-createMenu();createRanges();$('help').onclick=guide;side(!mobile.matches);draw();
+createMenu();createRanges();$('help').onclick=guide;side(!mobile.matches);
 
 
-// 表头和范围筛选共用同一套指标说明。
+// Table headers and range filters share metric definitions.
 function installMetricHints(){
   const help={
     name:['','','每条记录对应一个实验方案及其评测条件。分组时，共用的对照列在组标题中。点击记录可查看方法与数据。'],
@@ -1862,6 +2017,14 @@ function installMetricHints(){
   window.addEventListener('blur',dismiss);
 }
 installMetricHints();
+const updateLabels=collectLabels(document.body);
+$('language').onclick=()=>{
+  lang=en()?'zh':'en';
+  url.searchParams.set('lang',lang);
+  try{history.replaceState(history.state,'',url)}catch{}
+  setLanguage();
+};
+setLanguage();
 
 </script>
 </body>
