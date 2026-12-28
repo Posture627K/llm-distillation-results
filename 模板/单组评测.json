@@ -1,0 +1,21 @@
+{
+  "author": "replace-with-your-id",
+  "date": "2026-12-01",
+  "study": "金融数值问答的短答蒸馏",
+  "name": "千问金融单表短答蒸馏",
+  "model": "Qwen2.5-3B-Instruct",
+  "cat": "金融短答",
+  "panel": "其他题集",
+  "scope": "示例金融单表问答验证集，首批 50 道题",
+  "status": "阶段结果",
+  "description": "用单表计算题及简短解题过程进行微调，评测时提取最终数值。",
+  "hardware": "单张 A100 80GB，BF16，单请求，关闭采样",
+  "scoring": "答案转成数值后按绝对误差不超过 0.01 判对，无法解析计错。",
+  "timing": "未计时",
+  "limit": "未测同题原版，不能推断蒸馏收益",
+  "note": "演示数据，请替换全部内容后提交。",
+  "paired": false,
+  "ref": "",
+  "value": {"n": 50, "correct": 37, "mean": null, "p95": null, "tokens": null, "truncated": null, "invalid": 2},
+  "base": null
+}

@@ -1,0 +1,21 @@
+{
+  "author": "replace-with-your-id",
+  "date": "2026-12-01",
+  "study": "医学选择题的短答蒸馏",
+  "name": "千问医学选择题短答蒸馏",
+  "model": "Qwen2.5-3B-Instruct",
+  "cat": "医学自蒸馏",
+  "panel": "小样本",
+  "scope": "示例医学选择题开发集，固定种子 42 抽取的 100 道题",
+  "status": "已完成",
+  "description": "用教师提供的简短依据和最终选项训练学生模型。评测时两组均只要求输出选项。",
+  "hardware": "单张 A100 80GB，BF16，单请求，关闭采样",
+  "scoring": "提取最后一行选项，与标准选项完全相同计对，截断和无效回答计错。",
+  "timing": "整答",
+  "limit": "只覆盖开发集，未做多次重复试验",
+  "note": "演示数据，请替换全部内容后提交。",
+  "paired": true,
+  "ref": "原版 Qwen2.5-3B-Instruct",
+  "value": {"n": 100, "correct": 85, "mean": 1.2, "p95": 2.3, "tokens": 35.4, "truncated": 1, "invalid": 0},
+  "base": {"n": 100, "correct": 80, "mean": 3.6, "p95": 6.9, "tokens": 98.2, "truncated": 2, "invalid": 1}
+}
