@@ -43,4 +43,4 @@ node 工具/生成网站.mjs
 
 打开生成的 `公开网页/index.html` 查看汇总，`公开网页/提交结果.html` 用于填写结果。页面源码在 [页面](页面/)，校验与生成逻辑在 [工具](工具/)。生成目录已被 Git 忽略。
 
-[GitHub Actions 工作流](.github/workflows/实验结果校验与发布.yml) 对 Pull Request 运行检查。在原仓库的 `main` 分支更新且校验通过后，发布首页、填写页与汇总 JSON。若检查失败，先在 [Actions](https://github.com/Posture627K/llm-distillation-results/actions) 查看文件名和字段提示。
+[GitHub Actions 工作流](.github/workflows/publish-experiments.yml) 对 Pull Request 运行检查。在原仓库的 `main` 分支更新且校验通过后，发布首页、填写页与汇总 JSON。若检查失败，先在 [Actions](https://github.com/Posture627K/llm-distillation-results/actions) 查看文件名和字段提示。

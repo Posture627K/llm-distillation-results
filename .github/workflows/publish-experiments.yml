@@ -1,6 +1,6 @@
 name: 实验结果校验与发布
 
-on:
+"on":
   pull_request:
     branches: [main]
   push:
