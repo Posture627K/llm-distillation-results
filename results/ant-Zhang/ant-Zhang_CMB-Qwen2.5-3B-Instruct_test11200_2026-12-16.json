@@ -1,0 +1,37 @@
+{
+  "author": "ant-Zhang",
+  "date": "2026-12-16",
+  "study": "CMB 医学选择题原版模型基线",
+  "name": "原版 Qwen2.5-3B-Instruct",
+  "model": "Qwen2.5-3B-Instruct",
+  "cat": "基线与选型",
+  "panel": "全量测试",
+  "scope": "CMB-Exam（935fbc09）官方测试集原提示 11,200 题",
+  "status": "已完成",
+  "description": "以原始权重按题型作答，提示要求一至两句中文依据和单独的最终选项行。",
+  "hardware": "单台 DGX Spark，1 张 NVIDIA GB10，Transformers、BF16、SDPA，单请求贪心解码，最多生成 1,024 个词元。",
+  "scoring": "使用 CMB V2 提取最终选项，选项集合与标准答案完全一致计对。截断和无效回答均计错。无效数含截断，截断数另列。",
+  "timing": "整答",
+  "limit": "每题一次，按预测完成日期记录。同题比较采用各自模型的默认对话模板。",
+  "note": "整答含分词、生成和解码，排除加载、预热和训练。",
+  "paired": true,
+  "ref": "原版 HuatuoGPT-o1-7B",
+  "value": {
+    "n": 11200,
+    "correct": 6745,
+    "mean": 1.629325036147777,
+    "p95": 3.209521915003279,
+    "tokens": 44.75857142857143,
+    "truncated": 0,
+    "invalid": 232
+  },
+  "base": {
+    "n": 11200,
+    "correct": 8676,
+    "mean": 23.40088234762372,
+    "p95": 31.89976406499045,
+    "tokens": 305.6349107142857,
+    "truncated": 1,
+    "invalid": 221
+  }
+}

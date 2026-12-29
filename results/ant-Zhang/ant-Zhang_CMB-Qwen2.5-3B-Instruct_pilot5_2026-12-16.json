@@ -1,0 +1,29 @@
+{
+  "author": "ant-Zhang",
+  "date": "2026-12-16",
+  "study": "CMB 评测流程五题预试",
+  "name": "原版 Qwen2.5-3B-Instruct 五题预试复算",
+  "model": "Qwen2.5-3B-Instruct",
+  "cat": "框架与校验",
+  "panel": "小样本",
+  "scope": "CMB-Exam（935fbc09）官方验证集固定选取 5 题进行预试",
+  "status": "已完成",
+  "description": "使用固定提示和原版模型，按预试差异记录与已核对的同题选项复算答对数。",
+  "hardware": "单台 DGX Spark，1 张 NVIDIA GB10，Transformers、BF16、SDPA，单请求贪心解码，最多生成 1,024 个词元。",
+  "scoring": "使用 CMB V2 提取最终选项，选项集合与标准答案完全一致计对。截断和无效回答均计错。无效数含截断，截断数另列。",
+  "timing": "未计时",
+  "limit": "样本包含在后续官方验证集中。预试逐题计时和输出长度未留存，时间字段记为未计时。",
+  "note": "预试中五份回答均有效。根据当时的差异记录复算答对数，并与后续官方验证中这五题的答对数核对。",
+  "paired": false,
+  "ref": "",
+  "value": {
+    "n": 5,
+    "correct": 3,
+    "mean": null,
+    "p95": null,
+    "tokens": null,
+    "truncated": 0,
+    "invalid": 0
+  },
+  "base": null
+}
