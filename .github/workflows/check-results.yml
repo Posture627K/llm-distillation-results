@@ -1,0 +1,29 @@
+name: Experiment submission check
+run-name: 'Review #${{ github.event.pull_request.number }}'
+
+"on":
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Branch protection requires this exact GitHub Actions job name.
+    name: results/ownership-and-format
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      # Read the candidate as data only. All executable files come from the base commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: 核对提交人、目录和实验数据
+        run: node scripts/review-submission.mjs

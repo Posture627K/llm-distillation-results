@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { filename } from './build.mjs';
 import { validateChanges } from './check-submission.mjs';
-import { ownerApproved } from './review-submission.mjs';
+import { ownerApproved, review } from './review-submission.mjs';
 import { prepare, submit } from './submit-results.mjs';
 
 const login = 'ant-Zhang';
@@ -80,6 +80,62 @@ test('只有仓库所有者对当前提交的有效批准才允许合并',()=>{
     assert.equal(ownerApproved([approval,{...approval,state}],head),false);
   }
   assert.equal(ownerApproved([approval,{...approval,state:'COMMENTED'}],head),true);
+});
+
+function reviewFixture() {
+  const owner={id:170881228}, repo={id:1514723657,owner}, author={id:178395963,login};
+  const head='a'.repeat(40), previous='b'.repeat(40);
+  const pr={number:1,state:'open',draft:false,user:author,
+    base:{repo,ref:'main',sha:previous},head:{repo,ref:'ant-Zhang-results',sha:head}};
+  const event={repository:repo,number:1,action:'synchronize',sender:author,pull_request:pr};
+  const approval={user:owner,state:'APPROVED',commit_id:head};
+  const approved={event:'pull_request_review',path:'.github/workflows/review-notification.yml',
+    actor:owner,display_title:'Review #1',conclusion:'success'};
+  const checked={...approved,event:'pull_request',path:'.github/workflows/check-results.yml',
+    actor:author,head_sha:head};
+  return {repo,author,head,previous,pr,event,approval,approved,checked};
+}
+
+test('普通 PR 只检查提交内容，不调用 GitHub 接口或发出合并指令',()=>{
+  const {pr,event}=reviewFixture();
+  const seen=[];
+  const deps={get:()=>assert.fail('意外的 GitHub 请求'),inspect:p=>seen.push(p)};
+  assert.equal(review(event,deps),undefined);
+  assert.deepEqual(seen,[pr]);
+  assert.throws(()=>review({...event,sender:{id:123}},deps));
+  assert.throws(()=>review({...event,action:'opened',pull_request:{...pr,user:{id:123,login}}},deps));
+  assert.throws(()=>review({...event,number:2},deps));
+  assert.throws(()=>review({...event,pull_request:{...pr,base:{...pr.base,ref:'other'}}},deps));
+  assert.throws(()=>review(event,{...deps,inspect:()=>{throw Error('越权路径')}}),/越权路径/);
+});
+
+test('审批和检查无论谁先完成，都要重新核对当前提交及所有者批准',()=>{
+  const {repo,author,head,previous,pr,approval,approved,checked}=reviewFixture();
+  const seen=[];
+  function run(signal,reviews=[approval],current=pr,inspect=p=>seen.push(p)) {
+    function get(route) {
+      if (route==='/pulls/1') return current;
+      assert.equal(route,'/pulls/1/reviews?per_page=100');
+      return reviews;
+    }
+    return review({repository:repo,action:'completed',workflow_run:signal},{get,inspect});
+  }
+  for (const signal of [approved,checked]) {
+    seen.length=0;
+    assert.deepEqual(run(signal),{number:1,head,method:'merge'});
+    assert.deepEqual(seen,[pr]);
+    assert.equal(run(signal,[]),undefined);
+    assert.equal(run(signal,[{...approval,commit_id:previous}]),undefined);
+    assert.equal(run(signal,[{...approval,user:author}]),undefined);
+    assert.equal(run(signal,[approval],{...pr,draft:true}),undefined);
+    assert.throws(()=>run(signal,[approval],pr,()=>{throw Error('越权路径')}),/越权路径/);
+  }
+  assert.equal(run({...approved,actor:author}),undefined);
+  assert.equal(run({...approved,path:'.github/workflows/unrelated.yml'}),undefined);
+  assert.equal(run({...checked,head_sha:previous}),undefined);
+  assert.equal(run({...checked,conclusion:'failure'}),undefined);
+  const fork={...pr,head:{...pr.head,repo:{id:123}}};
+  assert.deepEqual(run(approved,[approval],fork),{number:1,head,method:'squash'});
 });
 
 function repository(t) {

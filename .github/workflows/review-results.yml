@@ -1,29 +1,31 @@
 name: 实验提交检查与合并
 
 "on":
-  pull_request_target:
-    branches: [main]
-    types: [opened, reopened, synchronize, ready_for_review, edited]
   workflow_run:
-    workflows: [Owner review notification]
+    # Either the check or the owner's review may finish first.
+    workflows: [Experiment submission check, Owner review notification]
     types: [completed]
 
 permissions: {}
 
 concurrency:
-  group: "${{ github.workflow }}-${{ github.event.workflow_run.display_title || format('Review #{0}', github.event.number) }}"
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.display_title }}
   cancel-in-progress: false
 
 jobs:
   validate:
-    name: 核对提交人、目录与实验数据
-    if: github.repository_id == '1514723657' && (github.event_name == 'pull_request_target' || (github.event.workflow_run.event == 'pull_request_review' && github.event.workflow_run.actor.id == 170881228 && github.event.workflow_run.conclusion == 'success'))
+    name: 复核最新提交与所有者批准
+    if: >-
+      github.repository_id == '1514723657' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.event == 'pull_request' ||
+       (github.event.workflow_run.event == 'pull_request_review' &&
+        github.event.workflow_run.actor.id == 170881228))
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
       contents: read
       pull-requests: read
-      checks: write
     outputs:
       number: ${{ steps.review.outputs.number }}
       head: ${{ steps.review.outputs.head }}
