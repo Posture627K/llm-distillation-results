@@ -42,6 +42,18 @@ The examples contain fictional data. The [contribution guide](CONTRIBUTING.en.md
 
 ## Data coverage
 
+**[Full Fin-R1 finance evaluation](https://posture627k.github.io/llm-distillation-results/?lang=en&study=Fin-R1%20金融短答四种自蒸馏同题对照)** was scored on December 30, 2026. Each of four self-distilled models is paired with the original model on identical inputs. The original and online models reuse responses completed on December 28.
+
+| Fin-R1 version | Originals correct / 3,585 | Accuracy on originals | Mean seconds per original | Single-table rewrites correct / 999 |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 582 | 16.23% | 22.988 | 2 |
+| Online self-distillation | 1,533 | 42.76% | 12.766 | 4 |
+| Long-to-short self-distillation | 1,465 | 40.86% | 12.343 | 43 |
+| Independent retry self-distillation | 1,649 | 46.00% | 0.840 | 6 |
+| Answer-guided self-distillation | 1,652 | 46.08% | 0.843 | 7 |
+
+The original set contains 158 multiple-choice questions, 999 multi-table calculations and 2,428 short-answer questions on financial texts. Each single-table rewrite corresponds to one multi-table original and is scored separately. The full results include the interim sample. Select a method to see task scores, timing and format review details.
+
 The [original archive](archive.json) contains 56 studies, 226 records and 194 paired comparisons as of December 28, 2026 at 09:15 Beijing time. Fin-R1 scores reflect the 09:04 checkpoint, with 2,256 matched original questions and 583 single-table rewrites reported separately. Medical benchmark results are for model research and system evaluation only.
 
 The [live dataset](https://posture627k.github.io/llm-distillation-results/实验数据.json) combines the archive and accepted submissions. The top-level fields are `items`, `categories`, `panels`, `updated` and `historyUpdated`. Both timestamps use Beijing time. Each record has an `author` and `description`. New records link back to their files through `source`. The JSON retains the original field values and identifiers in both languages.

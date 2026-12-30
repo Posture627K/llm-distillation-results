@@ -1195,6 +1195,8 @@ const sortBtns=[...table.querySelectorAll('[data-sort]')];
 const titles=Object.fromEntries(sortBtns.map(el=>[el.dataset.sort,el.textContent]));
 const defaults={folder:'',category:'',study:'',panel:'',order:'rate',direction:-1,board:''};
 const current={...defaults};
+const linkedStudy=url.searchParams.get('study');
+if(studies.includes(linkedStudy))current.study=linkedStudy;
 let matching=[];
 const collapsed=new Set();
 const mobile=window.matchMedia('(max-width:1049px)');
@@ -1464,6 +1466,12 @@ function matchesWord(r,word){
   return r.search.includes(word);
 }
 function draw(){
+  // Keep shared study links in sync when a reader switches or clears the study.
+  if((url.searchParams.get('study')||'')!==current.study){
+    if(current.study)url.searchParams.set('study',current.study);
+    else url.searchParams.delete('study');
+    try{history.replaceState(history.state,'',url)}catch{}
+  }
   const terms=tokenise(query.value);
   const historical=terms.filter(w=>/^[a-z]{1,2}[0-9][0-9a-z]*$/.test(w)&&raw.some(r=>flat(r.code).startsWith(w)));
   const passes=metricTest();
@@ -1801,7 +1809,8 @@ function guide(){
     <p>独立重答与标准答案引导的区别在于训练时补答能否看到训练标答。评测不向模型提供测试答案。只输出选项与提供简明依据的严格短答分开统计。严格短答还需规范的答案行、自然结束且不超过 100 个词元。格式达标不保证解释正确。</p>
     <p>原版华佗作为项目参照时，准确率保留率及其单侧 95% 下界均须达到 95%，平均与 P95 加速比分别至少 3 倍和 4 倍，平均耗时至少减少 50%。这些门槛不用于判定千问或 Fin-R1 自蒸馏的同底座收益。CMB 全量题集曾用于项目评测，结果用于研究对照。MedQA 单列去重后的简体中文题。</p>
     <h3>跨领域与金融短答</h3>
-    <p>跨领域评测复用五类先导的 500 题。六类原题按实际题量合并，999 道单表改写另列。Fin-R1 保留 09:04 的阶段评分，不把之后新增的回答计入。截断和无效均计错。</p>
+    <p>跨领域评测复用五类先导的 500 题。六类原题按实际题量合并，999 道单表改写另列。截断和无效均计错。</p>
+    <p>在「金融短答」中筛选「已完成」，可查看 Fin-R1 四种自蒸馏与原版的同题对照。主结果覆盖 3,585 道原题。999 道单表改写与多表计算原题一一对应，单独计分。「历史同题对照」保留 12 月 28 日的阶段成绩，样本已包含在完整评测中。</p>
     <p>主表按预设规则显示。换行复核、扩展格式复核沿用原作答，分别检验提取规则和格式对判分的影响。两种结果分别导出，不作重复计数。</p>
     <p class="notice">${t('数据截至')} ${esc(data.updated)}${t('（北京时间）。已完成指该组已取得结果，阶段结果只覆盖已配对的样本。“—”表示指标缺失、无定义或不适用。')}</p>`);
 }

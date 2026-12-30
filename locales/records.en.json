@@ -272,5 +272,16 @@
   "原版华佗 · 中性题面": "Original Huatuo · neutral prompt",
   "同次训练的短答版": "Short-answer variant from the same run",
   "原版 Qwen2.5-1.5B": "Original Qwen2.5-1.5B",
-  "原版 Qwen2.5-3B · 短答提示": "Original Qwen2.5-3B · short-answer prompt"
+  "原版 Qwen2.5-3B · 短答提示": "Original Qwen2.5-3B · short-answer prompt",
+  "Fin-R1 金融短答四种自蒸馏同题对照": "Four Fin-R1 self-distillation methods on matched finance questions",
+  "金融原题 · 单选、多表计算与文本短答": "Original finance questions · multiple choice, multi-table calculations and text",
+  "金融计算 · 单公司单表改写": "Finance calculations · one table for one company",
+  "Fin-R1 在线自蒸馏 · 三类原题": "Fin-R1 online self-distillation · originals",
+  "Fin-R1 在线自蒸馏 · 单表改写": "Fin-R1 online self-distillation · single-table rewrites",
+  "Fin-R1 长推理转短答自蒸馏 · 三类原题": "Fin-R1 long-to-short self-distillation · originals",
+  "Fin-R1 长推理转短答自蒸馏 · 单表改写": "Fin-R1 long-to-short self-distillation · single-table rewrites",
+  "Fin-R1 独立重答自蒸馏 · 三类原题": "Fin-R1 independent retry self-distillation · originals",
+  "Fin-R1 独立重答自蒸馏 · 单表改写": "Fin-R1 independent retry self-distillation · single-table rewrites",
+  "Fin-R1 标准答案引导自蒸馏 · 三类原题": "Fin-R1 answer-guided self-distillation · originals",
+  "Fin-R1 标准答案引导自蒸馏 · 单表改写": "Fin-R1 answer-guided self-distillation · single-table rewrites"
 }
